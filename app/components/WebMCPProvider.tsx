@@ -29,6 +29,7 @@ const PROGRAM_SLUGS = [
   "lada",
   "yav",
   "kedr-lada",
+  "opora",
 ];
 
 export default function WebMCPProvider() {

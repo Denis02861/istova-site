@@ -102,9 +102,9 @@ const ORG_JSONLD = {
   image: [`${SITE_URL}/og-image.webp`],
   description: DESCRIPTION,
   telephone: "+7 (901) 320-10-50",
-  // Диапазон по programs-data.ts: ЯВЬ 6 800 ₽ — парная КЕДР + ЛАДА 21 000 ₽.
+  // Диапазон по programs-data.ts: ОПОРА 6 500 ₽ (с 22.11.2026) — парная КЕДР + ЛАДА 21 000 ₽.
   // Стояло 13000: такой цены в прайсе нет, цифра осталась от старой сетки.
-  priceRange: "6800—21000 ₽",
+  priceRange: "6500—21000 ₽",
   currenciesAccepted: "RUB",
   paymentAccepted: "Cash, Credit Card, СБП",
   address: {
@@ -190,6 +190,7 @@ const ORG_JSONLD = {
     { "@type": "Offer", name: "ЛАДА", price: "11900", priceCurrency: "RUB", url: `${SITE_URL}/programs/lada/` },
     { "@type": "Offer", name: "ЯВЬ", price: "6800", priceCurrency: "RUB", url: `${SITE_URL}/programs/yav/` },
     { "@type": "Offer", name: "КЕДР + ЛАДА", price: "21000", priceCurrency: "RUB", url: `${SITE_URL}/programs/kedr-lada/` },
+    { "@type": "Offer", name: "ОПОРА", price: "6500", priceCurrency: "RUB", url: `${SITE_URL}/programs/opora/` },
   ],
   knowsAbout: [
     "СПА-ритуалы",

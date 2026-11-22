@@ -24,7 +24,7 @@ const TITLE = "Подарочный сертификат в спа и на ма�
 const DESCRIPTION =
     "Подарочный сертификат в спа-салон и на массаж в Санкт-Петербурге: на сумму или на ритуал, от 6800 ₽. Женщине, паре или себе. Электронный за час, действует полгода.";
 
-const SLUGS = ["yav", "zarya-volosy", "sumerki-telo", "kedr", "lada", "kedr-lada"];
+const SLUGS = ["yav", "zarya-volosy", "sumerki-telo", "kedr", "lada", "kedr-lada", "opora"];
 const GIFT_PROGRAMS = programs.filter((p) => SLUGS.includes(p.slug));
 
 const PHOTOS: Record<string, string> = {
