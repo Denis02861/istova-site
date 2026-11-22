@@ -42,6 +42,7 @@ export default function Quiz() {
       { v: "body" as Focus, label: "На тело", d: "массаж, тепло, кожа" },
       { v: "hair" as Focus, label: "Голова и волосы", d: "спа для головы, уход, расслабление" },
       { v: "both" as Focus, label: "Всё вместе", d: "тело и голова, полный ритуал" },
+      { v: "feet" as Focus, label: "Ноги и стопы", d: "уставшие ноги, лёгкость" },
     ],
     time: [
       { v: "morning" as Time, label: "Утром / днём", d: "проснуться, взбодриться" },

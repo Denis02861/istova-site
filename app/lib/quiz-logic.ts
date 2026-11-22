@@ -5,7 +5,7 @@
 // есть по составу (programs-data.ts), и итог зависит от всех пяти ответов.
 import { programs, type Program } from "./programs-data";
 
-export type Focus = "body" | "hair" | "both";
+export type Focus = "body" | "hair" | "both" | "feet";
 export type Time = "morning" | "evening";
 export type Care = "peeling" | "sauna" | "aroma_fresh" | "aroma_soft" | "any";
 export type Special = "none" | "pregnancy" | "first" | "him" | "her";
@@ -13,6 +13,7 @@ export type Mode = "solo" | "duo";
 
 type Traits = {
   body: number; hair: number; both: number;
+  feet: number; // ноги и стопы: ОПОРА целиком про них, у остальных это один этап из многих
   morning: number; evening: number;
   sauna: boolean; peeling: boolean; fresh: boolean; soft: boolean;
   arc: boolean; // водный ритуал «Золотая дуга»
@@ -20,19 +21,21 @@ type Traits = {
 
 // Свойства по составу ритуала. Сауна, скраб, ароматы и дуга — из этапов в programs-data.ts.
 const TRAITS: Record<string, Traits> = {
-  "zarya-volosy":   { body: 0, hair: 3, both: 1, morning: 2, evening: 0, sauna: false, peeling: false, fresh: true,  soft: false, arc: true },
-  "sumerki-volosy": { body: 0, hair: 3, both: 1, morning: 0, evening: 2, sauna: false, peeling: false, fresh: false, soft: true,  arc: true },
-  "zarya-telo":     { body: 3, hair: 0, both: 1, morning: 2, evening: 0, sauna: true,  peeling: true,  fresh: true,  soft: false, arc: false },
-  "sumerki-telo":   { body: 3, hair: 0, both: 1, morning: 0, evening: 2, sauna: true,  peeling: true,  fresh: false, soft: true,  arc: false },
-  rodnik:           { body: 0, hair: 2, both: 1, morning: 1, evening: 1, sauna: false, peeling: false, fresh: false, soft: true,  arc: true },
-  yav:              { body: 1, hair: 2, both: 2, morning: 1, evening: 1, sauna: false, peeling: false, fresh: false, soft: false, arc: true },
-  kedr:             { body: 2, hair: 1, both: 3, morning: 1, evening: 1, sauna: true,  peeling: true,  fresh: true,  soft: false, arc: true },
-  lada:             { body: 2, hair: 1, both: 3, morning: 1, evening: 1, sauna: true,  peeling: true,  fresh: false, soft: true,  arc: true },
-  "kedr-lada":      { body: 2, hair: 1, both: 3, morning: 1, evening: 1, sauna: true,  peeling: true,  fresh: true,  soft: true,  arc: true },
+  "zarya-volosy":   { body: 0, hair: 3, both: 1, feet: 0, morning: 2, evening: 0, sauna: false, peeling: false, fresh: true,  soft: false, arc: true },
+  "sumerki-volosy": { body: 0, hair: 3, both: 1, feet: 1, morning: 0, evening: 2, sauna: false, peeling: false, fresh: false, soft: true,  arc: true },
+  "zarya-telo":     { body: 3, hair: 0, both: 1, feet: 1, morning: 2, evening: 0, sauna: true,  peeling: true,  fresh: true,  soft: false, arc: false },
+  "sumerki-telo":   { body: 3, hair: 0, both: 1, feet: 1, morning: 0, evening: 2, sauna: true,  peeling: true,  fresh: false, soft: true,  arc: false },
+  rodnik:           { body: 0, hair: 2, both: 1, feet: 2, morning: 1, evening: 1, sauna: false, peeling: false, fresh: false, soft: true,  arc: true },
+  yav:              { body: 1, hair: 2, both: 2, feet: 0, morning: 1, evening: 1, sauna: false, peeling: false, fresh: false, soft: false, arc: true },
+  kedr:             { body: 2, hair: 1, both: 3, feet: 1, morning: 1, evening: 1, sauna: true,  peeling: true,  fresh: true,  soft: false, arc: true },
+  lada:             { body: 2, hair: 1, both: 3, feet: 1, morning: 1, evening: 1, sauna: true,  peeling: true,  fresh: false, soft: true,  arc: true },
+  "kedr-lada":      { body: 2, hair: 1, both: 3, feet: 1, morning: 1, evening: 1, sauna: true,  peeling: true,  fresh: true,  soft: true,  arc: true },
+  // ОПОРА: скраб только для стоп, поэтому peeling = false (ответ про скраб тела её не тянет).
+  opora:            { body: 2, hair: 1, both: 1, feet: 3, morning: 1, evening: 1, sauna: false, peeling: false, fresh: false, soft: false, arc: false },
 };
 
 // При равных баллах — сначала спа для головы: это то, за чем идут в Истову.
-const TIE_ORDER = ["zarya-volosy", "sumerki-volosy", "yav", "rodnik", "zarya-telo", "sumerki-telo", "lada", "kedr", "kedr-lada"];
+const TIE_ORDER = ["zarya-volosy", "sumerki-volosy", "yav", "rodnik", "zarya-telo", "sumerki-telo", "lada", "kedr", "kedr-lada", "opora"];
 
 export type Answers = { focus: Focus; time: Time; care: Care; special: Special; mode: Mode };
 export type Pick = { program: Program; reasons: string[] };
@@ -62,6 +65,7 @@ function reasons(slug: string, a: Answers): string[] {
   if (a.focus === "hair" && t.hair >= 2) r.push(t.arc ? "спа для головы с «Золотой дугой»" : "уход за кожей головы");
   if (a.focus === "body" && t.body >= 2) r.push("работа с телом");
   if (a.focus === "both" && t.both >= 2) r.push("и тело, и голова");
+  if (a.focus === "feet" && t.feet >= 2) r.push(slug === "opora" ? "весь ритуал про ноги и стопы" : "есть ритуал для уставших ног");
   if (a.time === "morning" && t.morning >= 2) r.push("утренний, бодрит");
   if (a.time === "evening" && t.evening >= 2) r.push("вечерний, помогает замедлиться");
   if (a.care === "sauna" && t.sauna) r.push("есть сауна");
@@ -79,7 +83,12 @@ export function recommend(a: Answers): Pick[] {
     const p = by("rodnik");
     return p ? [{ program: p, reasons: reasons("rodnik", a) }] : [];
   }
-  const pool = Object.keys(TRAITS).filter((s) => by(s) && (a.mode === "duo" || s !== "kedr-lada"));
+  // Вдвоём — только то, что бывает парным: у ОПОРЫ парного варианта нет (Денис, 22.11.2026).
+  const pool = Object.keys(TRAITS).filter((s) => {
+    const p = by(s);
+    if (!p) return false;
+    return a.mode === "duo" ? s === "kedr-lada" || !!p.pair_price : s !== "kedr-lada";
+  });
   const ranked = pool
     .map((s) => ({ s, v: score(s, a) }))
     .sort((x, y) => y.v - x.v || TIE_ORDER.indexOf(x.s) - TIE_ORDER.indexOf(y.s));
