@@ -191,7 +191,10 @@ export default async function ProgramPage({
       {
         "@type": "Question",
         name: `Сколько стоит ритуал \"${program.name}\"?`,
-        acceptedAnswer: { "@type": "Answer", text: `Стоимость одиночного визита — ${program.price}. Ритуал можно провести вдвоём в двух смежных кабинетах, цена за двоих — ${program.pair_price ?? "уточните у администратора"}.` },
+        // ОПОРА (с 22.11.2026) только одиночная: у неё нет pair_price, и обещать «вдвоём» нельзя.
+        acceptedAnswer: { "@type": "Answer", text: !program.pair_price && program.slug !== "kedr-lada"
+          ? `Стоимость — ${program.price}. Это одиночный ритуал, парного варианта нет.`
+          : `Стоимость одиночного визита — ${program.price}. Ритуал можно провести вдвоём в двух смежных кабинетах, цена за двоих — ${program.pair_price ?? "уточните у администратора"}.` },
       },
       {
         "@type": "Question",
@@ -374,9 +377,13 @@ export default async function ProgramPage({
               <div>
                 <h3 className="font-display text-lg text-brand mb-2">Сколько стоит ритуал?</h3>
                 <p className="text-sm text-brand-dark/80 leading-relaxed">
-                  Стоимость одиночного визита — {program.price}. Ритуал можно провести вдвоём
+                  {!program.pair_price && program.slug !== "kedr-lada" ? (
+                    <>Стоимость — {program.price}. Это одиночный ритуал, парного варианта нет. Ритуалы вдвоём собраны в разделе{" "}</>
+                  ) : (
+                    <>Стоимость одиночного визита — {program.price}. Ритуал можно провести вдвоём
                   в двух смежных кабинетах{program.pair_price ? `, за двоих ${program.pair_price}` : ""}:
-                  все парные варианты собраны в разделе{" "}
+                  все парные варианты собраны в разделе{" "}</>
+                  )}
                   <Link href="/spa-dlya-dvoih/" className="underline underline-offset-2 decoration-brand/30 hover:decoration-brand">
                     спа для двоих
                   </Link>.
