@@ -11,7 +11,7 @@ const SITE_URL = "https://istova.ru";
 const URL = `${SITE_URL}/rasslablyayushchiy-massazh/`;
 const TITLE = "Расслабляющий массаж в СПб на Васильевском острове | Истова";
 const DESCRIPTION =
-  "Расслабляющий массаж тела и головы в Истове: мягкие техники, тёплая вода, без глубокой проработки боли. От 6800 ₽, м. Приморская. Записаться онлайн.";
+  "Расслабляющий массаж тела и головы в Истове: мягкие техники, тёплая вода, без глубокой проработки боли. От 6500 ₽, м. Приморская. Записаться онлайн.";
 
 const SLUGS = ["sumerki-telo", "lada", "kedr", "sumerki-volosy"];
 const RELAX_PROGRAMS = programs.filter((p) => SLUGS.includes(p.slug));
@@ -30,7 +30,7 @@ const FAQ = [
   },
   {
     q: "Сколько стоит расслабляющий массаж в Истове?",
-    a: "Расслабляющий массаж у нас часть спа-ритуала, а не отдельная короткая процедура. Стоимость начинается от 6800 рублей в зависимости от программы, точную цену подскажет администратор.",
+    a: "Расслабляющий массаж у нас часть спа-ритуала, а не отдельная короткая процедура. Стоимость начинается от 6500 рублей в зависимости от программы, точную цену подскажет администратор.",
   },
   {
     q: "Массаж только для тела или головы тоже?",
@@ -65,7 +65,7 @@ export default function RelaxMassagePage() {
     "@context": "https://schema.org", "@type": "Service", "@id": `${URL}#service`,
     serviceType: "Расслабляющий массаж", name: "Расслабляющий массаж в Санкт-Петербурге", description: DESCRIPTION,
     provider: { "@id": `${SITE_URL}/#organization` }, areaServed: { "@type": "City", name: "Санкт-Петербург" }, url: URL,
-    offers: { "@type": "Offer", price: "6800", priceCurrency: "RUB", availability: "https://schema.org/InStock", url: URL },
+    offers: { "@type": "Offer", price: "6500", priceCurrency: "RUB", availability: "https://schema.org/InStock", url: URL },
     inLanguage: "ru-RU",
   };
   const FAQ_JSONLD = {
@@ -93,7 +93,7 @@ export default function RelaxMassagePage() {
           title="Расслабляющий массаж"
           lead="Мягкие техники, тёплая вода и неспешный темп для тех, кому нужно дать телу и нервной системе полноценно отдохнуть, а не проработать конкретную боль."
           ctaFrom="rasslablyayushchiy_massazh_hero"
-          priceHint="от 6800 ₽ · 75-150 минут"
+          priceHint="от 6500 ₽ · 70-150 минут"
         />
 
         <div className="container mx-auto px-6 max-w-5xl">

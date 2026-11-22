@@ -11,7 +11,7 @@ const SITE_URL = "https://istova.ru";
 const URL = `${SITE_URL}/antistress/`;
 const TITLE = "Антистресс-программы в СПб: спа-ритуалы против напряжения | Истова";
 const DESCRIPTION =
-  "Антистресс на Васильевском острове: спа-ритуалы для тела, головы и шеи, которые снимают накопленное напряжение. От 6800 ₽, м. Приморская. Без обещаний лечения.";
+  "Антистресс на Васильевском острове: спа-ритуалы для тела, головы и шеи, которые снимают накопленное напряжение. От 6500 ₽, м. Приморская. Без обещаний лечения.";
 
 const SLUGS = ["sumerki-telo", "sumerki-volosy", "kedr", "lada", "yav"];
 const ANTISTRESS_PROGRAMS = programs.filter((p) => SLUGS.includes(p.slug));
@@ -31,7 +31,7 @@ const FAQ = [
   },
   {
     q: "Сколько стоит антистресс-программа?",
-    a: "Стоимость зависит от выбранного ритуала и начинается от 6800 рублей. Точную цену под ваш запрос подскажет администратор при записи.",
+    a: "Стоимость зависит от выбранного ритуала и начинается от 6500 рублей. Точную цену под ваш запрос подскажет администратор при записи.",
   },
   {
     q: "Это лечит стресс или тревожность?",
@@ -66,7 +66,7 @@ export default function AntistressPage() {
     "@context": "https://schema.org", "@type": "Service", "@id": `${URL}#service`,
     serviceType: "Антистресс-программа", name: "Антистресс-программы в Санкт-Петербурге", description: DESCRIPTION,
     provider: { "@id": `${SITE_URL}/#organization` }, areaServed: { "@type": "City", name: "Санкт-Петербург" }, url: URL,
-    offers: { "@type": "Offer", price: "6800", priceCurrency: "RUB", availability: "https://schema.org/InStock", url: URL },
+    offers: { "@type": "Offer", price: "6500", priceCurrency: "RUB", availability: "https://schema.org/InStock", url: URL },
     inLanguage: "ru-RU",
   };
   const FAQ_JSONLD = {
@@ -94,7 +94,7 @@ export default function AntistressPage() {
           title="Антистресс-ритуалы в Санкт-Петербурге"
           lead="Когда напряжение копилось неделями, а не один тяжёлый день. Ритуалы для тела, головы и шеи, тёплая вода и тишина, в которой можно наконец ничего не решать."
           ctaFrom="antistress_hero"
-          priceHint="от 6800 ₽ · 75-150 минут"
+          priceHint="от 6500 ₽ · 70-150 минут"
         />
 
         <div className="container mx-auto px-6 max-w-5xl">
@@ -118,7 +118,7 @@ export default function AntistressPage() {
             items={[
               { title: "Разговор до начала", text: "Мастер спрашивает, где копится напряжение и что беспокоит, и подбирает интенсивность под это." },
               { title: "Работа с шеей", text: "Шейно-воротниковая зона входит почти во все ритуалы: у большинства гостей напряжение оседает именно там." },
-              { title: "Время без спешки", text: "От 75 до 150 минут. Ничего активного сразу после планировать не стоит, вечер лучше оставить медленным." },
+              { title: "Время без спешки", text: "От 70 до 150 минут. Ничего активного сразу после планировать не стоит, вечер лучше оставить медленным." },
             ]}
           />
 

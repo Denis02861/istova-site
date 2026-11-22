@@ -20,7 +20,7 @@ const SITE_URL = "https://istova.ru";
 const URL = `${SITE_URL}/spa-vasileostrovskiy/`;
 const TITLE = "Спа на Васильевском острове: ритуалы у м. Приморская | Истова";
 const DESCRIPTION =
-  "Спа-пространство на Васильевском острове, 256 м², 10 минут пешком от м. Приморская. Спа для головы, массаж, финская сауна. От 6800 ₽, ул. Беринга, 23 к. 2.";
+  "Спа-пространство на Васильевском острове, 256 м², 10 минут пешком от м. Приморская. Спа для головы, массаж, финская сауна. От 6500 ₽, ул. Беринга, 23 к. 2.";
 
 const SLUGS = ["yav", "rodnik", "zarya-volosy", "sumerki-telo", "kedr", "lada"];
 const LOCAL_PROGRAMS = programs.filter((p) => SLUGS.includes(p.slug));
@@ -53,7 +53,7 @@ const FAQ = [
   },
   {
     q: "Сколько стоит спа на Васильевском острове?",
-    a: "Ритуалы начинаются от 6800 рублей за 75 минут. Парные варианты — от 12 000 рублей за двоих. Точную цену под выбранную программу подскажет администратор при записи.",
+    a: "Ритуалы начинаются от 6500 рублей за 70 минут. Парные варианты — от 12 000 рублей за двоих. Точную цену под выбранную программу подскажет администратор при записи.",
   },
 ];
 
@@ -88,7 +88,7 @@ export default function VasileostrovskiyPage() {
       { "@type": "City", name: "Санкт-Петербург" },
     ],
     url: URL,
-    offers: { "@type": "Offer", price: "6800", priceCurrency: "RUB", availability: "https://schema.org/InStock", url: URL },
+    offers: { "@type": "Offer", price: "6500", priceCurrency: "RUB", availability: "https://schema.org/InStock", url: URL },
     inLanguage: "ru-RU",
   };
   const FAQ_JSONLD = {
@@ -116,7 +116,7 @@ export default function VasileostrovskiyPage() {
           title="Спа на Васильевском острове"
           lead="256 м² тишины на севере Васильевского. Спа для головы, массаж, финская сауна и чай в лаунже, без соседства с проходной улицей."
           ctaFrom="vasileostrovskiy_hero"
-          priceHint="от 6800 ₽ · ул. Беринга, 23 к. 2"
+          priceHint="от 6500 ₽ · ул. Беринга, 23 к. 2"
         />
 
         <div className="container mx-auto px-6 max-w-5xl">
