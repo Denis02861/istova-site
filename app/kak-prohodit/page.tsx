@@ -34,7 +34,7 @@ const STEPS = [
   {
     n: "03",
     t: "Ритуал",
-    time: "от 75 до 150 минут",
+    time: "от 70 до 150 минут",
     d: "Основная часть. Перед началом мастер спрашивает про самочувствие, чувствительность кожи, зоны, которые беспокоят, и комфортную интенсивность. По ходу уточняет ещё раз: если что-то некомфортно, скажите в любой момент, мастер сразу поменяет.",
     photos: [{ src: "/gallery/2026-11/sauna-v.webp", alt: "Финская сауна" }, { src: "/gallery/2026-11/duga-greben-v.webp", alt: "Аква-медитация под Золотой дугой" }, { src: "/gallery/2026-11/massazh-golovy-v.webp", alt: "Массаж кожи головы" }],
   },
@@ -151,7 +151,7 @@ export default function KakProhoditPage() {
           title="Как проходит визит"
           lead="Подробно и без сюрпризов: что происходит с момента, когда вы заходите в дверь, до момента, когда выходите обратно. Сколько занимает каждый шаг и что делать, если что-то пойдёт не так."
           ctaFrom="kak_prohodit_hero"
-          priceHint="от 75 до 150 минут"
+          priceHint="от 70 до 150 минут"
         />
 
         <div className="container mx-auto px-6 max-w-5xl">
@@ -237,7 +237,7 @@ export default function KakProhoditPage() {
           <div className="container mx-auto px-6 max-w-3xl py-20 text-center">
             <h2 className="font-display text-3xl md:text-4xl mb-5">Выбрать ритуал</h2>
             <p className="text-base text-sand/80 leading-relaxed mb-9">
-              Восемь авторских программ от семидесяти пяти до ста пятидесяти минут, плюс парный вариант.
+              Девять авторских программ от семидесяти до ста пятидесяти минут, плюс парный вариант.
               Мастер поможет выбрать под ваше состояние.
             </p>
             <div className="flex flex-wrap justify-center gap-4">

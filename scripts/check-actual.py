@@ -32,6 +32,9 @@ TRUTH_FILE = ROOT / "app" / "lib" / "programs-data.ts"
 # Самая известная ловушка: «Обновление + Укутывание» правда длится 70 минут,
 # и слепая замена «70» на «75» её ломает. Поэтому такие числа в белом списке.
 ALLOWED_70 = "Обновление + Укутывание"
+ALLOWED_70_ALSO = "ОПОРА"  # с 22.11.2026 ритуал на 70 минут
+# Диапазоны, которые законно уже общего: про спа для головы ОПОРА (ноги, 70 мин) не считается.
+ALLOWED_RANGES = {("public/ai/faq.json", 75, 150)}
 
 
 def truth():
@@ -104,7 +107,7 @@ def check_range_text(t, issues):
         if not txt:
             continue
         for a, b in re.findall(r"от (\d+)[  ]?до (\d+) минут", txt):
-            if (int(a), int(b)) != (lo, hi):
+            if (int(a), int(b)) != (lo, hi) and (rel, int(a), int(b)) not in ALLOWED_RANGES:
                 issues.append((rel, f"диапазон «от {a} до {b} минут», а реально {lo}–{hi}"))
         # та же цифра прописью — именно так она пряталась от прошлых проверок
         for a, b in re.findall(r"от ([а-я ]+?) до ([а-я ]+?) минут", txt):
@@ -165,7 +168,7 @@ def check_stale_70(issues):
     for rel in ["app/components/FAQ.tsx", "app/programs/page.tsx",
                 "app/kak-prohodit/page.tsx", "public/ai/faq.json"]:
         txt = read(rel)
-        if txt and re.search(r"\b70\s*(мин|минут)", txt) and ALLOWED_70 not in txt:
+        if txt and re.search(r"\b70\s*(мин|минут)", txt) and ALLOWED_70 not in txt and ALLOWED_70_ALSO not in txt:
             issues.append((rel, "встречается «70 минут» вне практики «Обновление + Укутывание»"))
 
 

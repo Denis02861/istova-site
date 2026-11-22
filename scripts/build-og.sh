@@ -73,6 +73,7 @@ make_typo sumerki-volosy  'СУМЕРКИ | ВОЛОСЫ' '90 минут · 8 50
 make_typo lada            'ЛАДА'             '150 минут · 11 900 ₽'
 make_typo yav             'ЯВЬ'              '75 минут · 6 800 ₽'
 make_typo kedr-lada       'КЕДР + ЛАДА'      '3 часа · 21 000 ₽ за двоих'
+make_typo opora           'ОПОРА'            '70 минут · 6 500 ₽'
 
 echo "готово: $(ls -1 $OUT/*.jpg | wc -l) превью в $OUT"
 ls -la "$OUT"

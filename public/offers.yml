@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-11-17T18:50:18+03:00">
+<yml_catalog date="2026-11-22T16:00:00+03:00">
   <shop>
     <name>Истова</name>
     <company>ИП Карасёв Денис Игоревич</company>
@@ -65,6 +65,10 @@
       <set id="s-kedr-lada">
         <name>КЕДР + ЛАДА</name>
         <url>https://istova.ru/programs/kedr-lada/</url>
+      </set>
+      <set id="s-opora">
+        <name>ОПОРА</name>
+        <url>https://istova.ru/programs/opora/</url>
       </set>
       <set id="s-pr-teplyy-massazh-tela">
         <name>Тёплый массаж тела</name>
@@ -770,6 +774,27 @@
       <description>Большой мужской спа-ритуал на 150 минут. Финская сауна с хвойными эфирами, скраб с солью и скорлупой кедрового ореха, ритмичная проработка тела бамбуковыми вениками, расслабляющий массаж тёплыми камнями 60 минут, спа-уход за лицом, спа для головы с «Золотой дугой» и уходом Davines.</description>
       <sales_notes>Запись онлайн или по телефону. Оплата в салоне.</sales_notes>
       <param name="Длительность">150 минут</param>
+      <param name="Адрес">Санкт-Петербург, ул. Беринга, 23 к. 2 (Васильевский остров)</param>
+      <param name="Регион">Санкт-Петербург</param>
+      <param name="Конверсия">1</param>
+      <param name="Годы опыта">1</param>
+      <param name="Число отзывов">87</param>
+      <param name="Рейтинг">5</param>
+    </offer>
+    <offer id="opora-solo" available="true">
+      <name>Истова, ОПОРА — СПА для ног</name>
+      <vendor>Истова</vendor>
+      <url>https://istova.ru/programs/opora/</url>
+      <price>6500</price>
+      <currencyId>RUR</currencyId>
+      <categoryId>1</categoryId>
+      <set-ids>s-programs,s-opora,s-land-rasslablyayushchiy-massazh,s-land-antistress,s-land-spa-vasileostrovskiy</set-ids>
+      <picture>https://istova.ru/feed-img/opora-solo-2611.jpg</picture>
+      <delivery>false</delivery>
+      <pickup>false</pickup>
+      <description>СПА-ритуал для ног: согревание стоп горячими полотенцами и звучание поющей чаши, пенное очищение и скраб для стоп, массаж стоп и голеней руками, роликами и гуаша, питательный парафин. Пока стопы в тепле, мастер делает расслабляющий массаж головы, на глазах травяной компресс. Длительность 70 минут. Одиночный ритуал. В подарок хлопковые носочки.</description>
+      <sales_notes>Запись онлайн или по телефону. Оплата в салоне.</sales_notes>
+      <param name="Длительность">70 минут</param>
       <param name="Адрес">Санкт-Петербург, ул. Беринга, 23 к. 2 (Васильевский остров)</param>
       <param name="Регион">Санкт-Петербург</param>
       <param name="Конверсия">1</param>
