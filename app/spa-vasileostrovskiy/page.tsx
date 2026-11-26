@@ -4,8 +4,9 @@ import Header from "../components/Header";
 import TrackedLink from "../components/TrackedLink";
 import Footer from "../components/Footer";
 import LandingHero from "../components/LandingHero";
-import { SplitBlock, PhotoStrip, ProgramCards, FeatureRow, FaqBlock } from "../components/LandingBlocks";
+import { SplitBlock, PhotoStrip, ProgramCards, FeatureRow, FaqBlock, ShortAnswer, PriceCards } from "../components/LandingBlocks";
 import { programs } from "../lib/programs-data";
+import { practices, MASSAGE, priceLine, MASSAGE_LANDING } from "../lib/practices-data";
 
 /**
  * Гео-посадочная под Васильевский остров.
@@ -21,6 +22,14 @@ const URL = `${SITE_URL}/spa-vasileostrovskiy/`;
 const TITLE = "Спа на Васильевском острове: ритуалы у м. Приморская | Истова";
 const DESCRIPTION =
   "Спа-пространство на Васильевском острове, 256 м², 10 минут пешком от м. Приморская. Спа для головы, массаж, финская сауна. От 6500 ₽, ул. Беринга, 23 к. 2.";
+
+// 26.11.2026: блок «Коротко» и раздел про массаж. «Массаж на васильевском острове» мы держим
+// на 5-м месте главной страницей, а здесь про массаж не было ни слова. Цены из practices-data.
+const WARM = practices.find((p) => p.slug === "teplyy-massazh-tela");
+const STONE = practices.find((p) => p.slug === "energiya-kamnya");
+const MASSAGE_FROM = (MASSAGE.priceLine.match(/\d[\d\s\u00a0]*₽/) || [""])[0];
+const SHORT =
+  `Истова — спа-пространство на Васильевском острове площадью 256 м², на улице Беринга, 23 к. 2, в десяти минутах пешком от метро Приморская. Здесь делают спа для головы с тёплой водой на «золотой дуге» и расслабляющий массаж тела, есть финская сауна и чайная. Отдельный массаж на 60 или 90 минут стоит от ${MASSAGE_FROM}, спа-ритуалы от 6 500 до 11 900 ₽, для двоих от 12 000 ₽ за пару. Работаем каждый день с 10 до 22, рядом бесплатная парковка. Район жилой и тихий, рядом залив, поэтому сюда приезжают и с Петроградской, и из центра.`;
 
 const SLUGS = ["yav", "rodnik", "zarya-volosy", "sumerki-telo", "kedr", "lada"];
 const LOCAL_PROGRAMS = programs.filter((p) => SLUGS.includes(p.slug));
@@ -126,6 +135,8 @@ export default function VasileostrovskiyPage() {
             <span className="text-brand">Спа на Васильевском острове</span>
           </nav>
 
+          <ShortAnswer text={SHORT} />
+
           <SplitBlock
             title="Почему именно здесь"
             paragraphs={[
@@ -151,6 +162,21 @@ export default function VasileostrovskiyPage() {
           />
 
           <ProgramCards title="Ритуалы, которые здесь проходят" programs={LOCAL_PROGRAMS} photos={PHOTOS} />
+
+          <PriceCards
+            title="Массаж на Васильевском острове"
+            items={[
+              { name: MASSAGE.name, text: "Если нужен просто массаж, без большого ритуала: час или полтора медленных глубоких техник.", prices: MASSAGE.priceLine, href: MASSAGE_LANDING },
+              ...(WARM ? [{ name: WARM.name, text: WARM.desc, prices: priceLine(WARM), href: `/praktiki/${WARM.slug}/` }] : []),
+              ...(STONE ? [{ name: STONE.name, text: STONE.desc, prices: priceLine(STONE), href: `/praktiki/${STONE.slug}/` }] : []),
+            ]}
+          />
+          <p className="text-sm text-brand-dark/75 leading-relaxed -mt-6 mb-6 max-w-3xl">
+            Массаж головы у нас с тёплой водой на «золотой дуге», с работой с шеей и плечами. Он входит в спа-ритуалы
+            для головы от 6 800 ₽: <Link href="/massazh-golovy/" className="underline underline-offset-4 hover:text-brand">массаж головы</Link>,{" "}
+            <Link href="/praktiki/" className="underline underline-offset-4 hover:text-brand">все практики</Link>,{" "}
+            <Link href="/spa-dlya-dvoih/" className="underline underline-offset-4 hover:text-brand">спа для двоих</Link>.
+          </p>
 
           <SplitBlock
             title="Что рядом на острове"

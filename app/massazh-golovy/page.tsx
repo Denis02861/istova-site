@@ -4,12 +4,15 @@ import Header from "../components/Header";
 import TrackedLink from "../components/TrackedLink";
 import Footer from "../components/Footer";
 import LandingHero from "../components/LandingHero";
-import { SplitBlock, PhotoStrip, ProgramCards, FeatureRow, FaqBlock } from "../components/LandingBlocks";
+import { SplitBlock, PhotoStrip, ProgramCards, FeatureRow, FaqBlock, ShortAnswer } from "../components/LandingBlocks";
 import { programs } from "../lib/programs-data";
 
 const SITE_URL = "https://istova.ru";
 const URL = `${SITE_URL}/massazh-golovy/`;
-const TITLE = "Массаж головы в СПб — расслабляющий спа-массаж | Истова";
+// 26.11.2026: цена в title (по «массаж головы спб» мы 11-е, соседи в выдаче с ценой) и блок «Коротко».
+const TITLE = "Массаж головы в СПб — спа-массаж от 6 800 ₽ | Истова";
+const SHORT =
+  "Массаж головы в Истове — это спа-массаж с тёплой водой на «золотой дуге». Пока вода течёт по коже головы, мастер работает с головой, шеей и плечами, потом уход Davines и сушка волос. В зависимости от программы это от 75 до 150 минут и от 6 800 ₽. Ближе всего к классическому head spa ритуалы ЯВЬ, ЗАРЯ и СУМЕРКИ для волос. Истова на Васильевском острове, ул. Беринга, 23 к. 2, десять минут от метро Приморская, каждый день с 10 до 22.";
 const DESCRIPTION =
   "Спа-массаж головы 75–150 минут: тёплая вода «золотой дуги», работа с шеей и плечами, уход Davines, сушка волос в финале. От 6800 ₽, м. Приморская.";
 
@@ -106,6 +109,8 @@ export default function MassazhGolovyPage() {
             <span className="mx-2">·</span>
             <span className="text-brand">Массаж головы</span>
           </nav>
+
+          <ShortAnswer text={SHORT} />
 
           <SplitBlock
             title="Что это"

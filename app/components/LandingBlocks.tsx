@@ -156,6 +156,53 @@ export function FeatureRow({ items }: { items: { title: string; text: string }[]
   );
 }
 
+/** «Коротко»: прямой ответ на 100–150 слов в начале посадочной (26.11.2026).
+ *  Нейросети и быстрые ответы Яндекса берут цельный абзац с ответом «что это, сколько
+ *  длится, сколько стоит, где». Без Reveal: текст виден сразу, без opacity-0 на старте. */
+export function ShortAnswer({ text, title = "Коротко" }: { text: string; title?: string }) {
+  return (
+    <section className="pt-10 md:pt-14">
+      <div className="rounded-[28px] bg-sand-soft border border-brand/10 px-7 py-7 md:px-10 md:py-9">
+        <h2 className="text-xs uppercase tracking-[0.2em] text-brand/55 mb-4 font-normal">{title}</h2>
+        <p className="text-base md:text-[17px] text-brand-dark/85 leading-relaxed">{text}</p>
+      </div>
+    </section>
+  );
+}
+
+/** Карточки услуг с ценой по длительности (массажи на 60 и 90 минут). */
+export function PriceCards({
+  title,
+  items,
+}: {
+  title: string;
+  items: { name: string; text: string; prices: string; href?: string }[];
+}) {
+  return (
+    <section className="py-14 md:py-16">
+      <h2 className="font-display text-3xl md:text-4xl text-brand mb-8 leading-snug">{title}</h2>
+      <div className="grid gap-5 sm:grid-cols-3">
+        {items.map((it, i) => {
+          const body = (
+            <div className="h-full rounded-[24px] border border-brand/10 bg-sand-soft p-7 flex flex-col">
+              <h3 className="font-display text-xl text-brand mb-3 leading-snug">{it.name}</h3>
+              <p className="text-sm text-brand-dark/75 leading-relaxed mb-5 flex-1">{it.text}</p>
+              <div className="pt-4 border-t border-brand/10 text-sm text-brand font-medium tabular-nums">{it.prices}</div>
+            </div>
+          );
+          return it.href ? (
+            <Link key={i} href={it.href} className="block hover:-translate-y-0.5 transition-transform duration-300">
+              {body}
+            </Link>
+          ) : (
+            <div key={i}>{body}</div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 /** FAQ в аккуратных карточках. */
 export function FaqBlock({ items }: { items: { q: string; a: string }[] }) {
   return (

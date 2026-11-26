@@ -4,7 +4,7 @@ import Header from "../components/Header";
 import TrackedLink from "../components/TrackedLink";
 import Footer from "../components/Footer";
 import LandingHero from "../components/LandingHero";
-import { SplitBlock, PhotoStrip, ProgramCards, FeatureRow, FaqBlock } from "../components/LandingBlocks";
+import { SplitBlock, PhotoStrip, ProgramCards, FeatureRow, FaqBlock, ShortAnswer } from "../components/LandingBlocks";
 import { programs } from "../lib/programs-data";
 
 const SITE_URL = "https://istova.ru";
@@ -33,6 +33,9 @@ const DESCRIPTION =
   "Спа и массаж для двоих в Санкт-Петербурге: парные спа-программы для пары, свой мастер у каждого, оба ритуала идут одновременно. Цены на двоих от 12 000 ₽.";
 
 const PAIR_PROGRAMS = programs.filter((p) => p.pair_price);
+// 26.11.2026: блок «Коротко» — цельный ответ для Алисы и быстрых ответов (позиции 9–12 по кусту «для двоих»).
+const SHORT =
+  "Спа для двоих в Истове — это парные спа-ритуалы, где у каждого свой мастер и оба проходят программу одновременно, в смежных кабинетах. Цена указана за пару: от 12 000 ₽ за ЯВЬ на 75 минут до 21 000 ₽ за КЕДР + ЛАДА, где у него мужской ритуал, у неё женский, три часа вместе. В зависимости от программы это массаж, спа для головы и сауна, в финале чай. Чаще всего приходят на годовщину, день рождения, спа-свидание или просто в выходной, а ещё подругами и с мамой. Бассейна нет, зато тихо и без чужих людей рядом. Истова на Васильевском острове, десять минут от метро Приморская, с 10 до 22.";
 const KEDR_LADA = programs.find((p) => p.slug === "kedr-lada");
 
 const PHOTOS: Record<string, string> = {
@@ -142,6 +145,8 @@ export default function SpaDlyaDvoihPage() {
             <span className="text-brand">Спа для двоих</span>
           </nav>
 
+          <ShortAnswer text={SHORT} />
+
           <SplitBlock
             title="Два формата на выбор"
             paragraphs={[
@@ -213,7 +218,7 @@ export default function SpaDlyaDvoihPage() {
           )}
 
           <SplitBlock
-            title="Когда стоит приходить вдвоём"
+            title="Спа-свидание, годовщина, выходной: когда приходят вдвоём"
             flip
             paragraphs={[
               "Годовщина, день рождения, просто выходной, который хочется провести не за экраном. Спа для двоих подходит и для первого свидания без суеты, и для пары, которая вместе уже много лет и ищет повод отложить дела и побыть рядом.",

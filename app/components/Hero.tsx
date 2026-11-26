@@ -50,7 +50,7 @@ export default function Hero() {
         </BlurFade>
 
         <BlurFade instant delay={0.2} yOffset={12}>
-          <p className="text-sm text-brand/60 tracking-wide mt-8 pt-8 border-t border-brand/10">ул. Беринга, 23 к. 2 · Васильевский остров</p>
+          <p className="text-sm text-brand/60 tracking-wide mt-8 pt-8 border-t border-brand/10">ул. Беринга, 23 к. 2 · <a href="/spa-vasileostrovskiy/" className="underline-offset-4 hover:underline hover:text-brand">спа на Васильевском острове</a></p>
         </BlurFade>
       </div>
     </section>

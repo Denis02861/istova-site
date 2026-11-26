@@ -4,14 +4,25 @@ import Header from "../components/Header";
 import TrackedLink from "../components/TrackedLink";
 import Footer from "../components/Footer";
 import LandingHero from "../components/LandingHero";
-import { SplitBlock, PhotoStrip, ProgramCards, FeatureRow, FaqBlock } from "../components/LandingBlocks";
+import { SplitBlock, PhotoStrip, ProgramCards, FeatureRow, FaqBlock, ShortAnswer, PriceCards } from "../components/LandingBlocks";
 import { programs } from "../lib/programs-data";
+import { practices, MASSAGE, priceLine } from "../lib/practices-data";
 
 const SITE_URL = "https://istova.ru";
 const URL = `${SITE_URL}/rasslablyayushchiy-massazh/`;
-const TITLE = "Расслабляющий массаж в СПб на Васильевском острове | Истова";
+// 26.11.2026: страница писала «массаж у нас только часть ритуала, от 6 500 ₽» и показывала
+// ритуалы на 2–2,5 часа, хотя в прайсе есть отдельный Расслабляющий СПА-массаж 60/90 мин
+// (practices-data, MASSAGE) и его можно взять без ритуала. Позиция по «расслабляющий массаж
+// в питере» упала 21 → 81 (14–25.11). Цены берём из practices-data, чтобы не разъезжались.
+const WARM = practices.find((p) => p.slug === "teplyy-massazh-tela");
+const STONE = practices.find((p) => p.slug === "energiya-kamnya");
+const [M60, M90] = (MASSAGE.priceLine.match(/\d[\d\s\u00a0]*₽/g) || []).map((s) => s.replace(/\s+/g, "\u00a0").replace("\u00a0₽", " ₽"));
+const pr = (p: typeof WARM) => (p ? p.variants.map((v) => v.price).join(" и ") : "");
+const TITLE = `Расслабляющий массаж в СПб — 60 и 90 минут, от ${M60} | Истова`;
 const DESCRIPTION =
-  "Расслабляющий массаж тела и головы в Истове: мягкие техники, тёплая вода, без глубокой проработки боли. От 6500 ₽, м. Приморская. Записаться онлайн.";
+  `Расслабляющий СПА-массаж тела 60 и 90 минут на Васильевском острове: медленные глубокие техники, тишина, без спешки. ${M60} и ${M90}, м. Приморская. Можно без ритуала.`;
+const SHORT =
+  `Расслабляющий СПА-массаж в Истове — это массаж тела медленными глубокими техниками, чтобы снять напряжение и вернуть телу лёгкость. Он идёт 60 или 90 минут и стоит ${M60} и ${M90}. Прийти можно только на массаж, без ритуала. Рядом ещё два массажа на час и полтора: тёплый массаж тела на масле свечи за ${pr(WARM)} и массаж с тёплыми камнями за ${pr(STONE)}. Если хочется больше, чем массаж, его можно взять внутри спа-ритуала с сауной и уходом за кожей головы, ритуалы стоят от 6 500 до 11 900 ₽. Истова на Васильевском острове, ул. Беринга, 23 к. 2, десять минут от метро Приморская, открыто каждый день с 10 до 22.`;
 
 const SLUGS = ["sumerki-telo", "lada", "kedr", "sumerki-volosy"];
 const RELAX_PROGRAMS = programs.filter((p) => SLUGS.includes(p.slug));
@@ -30,7 +41,11 @@ const FAQ = [
   },
   {
     q: "Сколько стоит расслабляющий массаж в Истове?",
-    a: "Расслабляющий массаж у нас часть спа-ритуала, а не отдельная короткая процедура. Стоимость начинается от 6500 рублей в зависимости от программы, точную цену подскажет администратор.",
+    a: `Расслабляющий СПА-массаж на 60 минут стоит ${M60}, на 90 минут ${M90}. В составе спа-ритуалов массаж идёт вместе с остальным уходом, ритуалы стоят от 6 500 до 11 900 ₽.`,
+  },
+  {
+    q: "Можно прийти только на массаж, без ритуала?",
+    a: "Да. Массаж на 60 или 90 минут можно взять отдельно, а можно добавить к любому подходящему ритуалу Истовы. Администратор подскажет, что хорошо сочетается.",
   },
   {
     q: "Массаж только для тела или головы тоже?",
@@ -65,7 +80,7 @@ export default function RelaxMassagePage() {
     "@context": "https://schema.org", "@type": "Service", "@id": `${URL}#service`,
     serviceType: "Расслабляющий массаж", name: "Расслабляющий массаж в Санкт-Петербурге", description: DESCRIPTION,
     provider: { "@id": `${SITE_URL}/#organization` }, areaServed: { "@type": "City", name: "Санкт-Петербург" }, url: URL,
-    offers: { "@type": "Offer", price: "6500", priceCurrency: "RUB", availability: "https://schema.org/InStock", url: URL },
+    offers: { "@type": "Offer", price: (M60 || "").replace(/\D/g, ""), priceCurrency: "RUB", availability: "https://schema.org/InStock", url: URL },
     inLanguage: "ru-RU",
   };
   const FAQ_JSONLD = {
@@ -93,7 +108,7 @@ export default function RelaxMassagePage() {
           title="Расслабляющий массаж"
           lead="Мягкие техники, тёплая вода и неспешный темп для тех, кому нужно дать телу и нервной системе полноценно отдохнуть, а не проработать конкретную боль."
           ctaFrom="rasslablyayushchiy_massazh_hero"
-          priceHint="от 6500 ₽ · 70-150 минут"
+          priceHint={MASSAGE.priceLine}
         />
 
         <div className="container mx-auto px-6 max-w-5xl">
@@ -103,11 +118,22 @@ export default function RelaxMassagePage() {
             <span className="text-brand">Расслабляющий массаж</span>
           </nav>
 
+          <ShortAnswer text={SHORT} />
+
+          <PriceCards
+            title="Три массажа на выбор"
+            items={[
+              { name: MASSAGE.name, text: MASSAGE.desc, prices: MASSAGE.priceLine },
+              ...(WARM ? [{ name: WARM.name, text: WARM.desc, prices: priceLine(WARM), href: `/praktiki/${WARM.slug}/` }] : []),
+              ...(STONE ? [{ name: STONE.name, text: STONE.desc, prices: priceLine(STONE), href: `/praktiki/${STONE.slug}/` }] : []),
+            ]}
+          />
+
           <SplitBlock
             title="Что это"
             paragraphs={[
               "Расслабляющий массаж работает мягче и ровнее лечебного: длинные плавные движения вместо глубокого продавливания мышц. Задача снизить общую активность нервной системы и дать телу почувствовать покой, а не исправить конкретную проблему.",
-              "В Истове это часть спа-ритуала, а не отдельная десятиминутная процедура: тёплая вода, массаж тела, головы и шейно-воротниковой зоны, где обычно и копится напряжение от сидячей работы.",
+              "В Истове его можно взять отдельно, на 60 или 90 минут, а можно внутри спа-ритуала: там к массажу тела добавляются тёплая вода, работа с головой и шейно-воротниковой зоной, где обычно и копится напряжение от сидячей работы.",
             ]}
             photo="/gallery/2026-11/skrab-telo.webp"
             photoAlt="Ритуал ухода за телом в Истове"
@@ -127,7 +153,11 @@ export default function RelaxMassagePage() {
             caption="Тело замедляется, дыхание выравнивается, напряжение отпускает слой за слоем"
           />
 
-          <ProgramCards title="Программы с расслабляющим массажем" programs={RELAX_PROGRAMS} photos={PHOTOS} />
+          <ProgramCards title="Если хочется больше, чем массаж" programs={RELAX_PROGRAMS} photos={PHOTOS} />
+
+          <p className="text-sm text-brand-dark/70 -mt-6 mb-10">
+            Ещё рядом: <Link href="/spa-vasileostrovskiy/" className="underline underline-offset-4 hover:text-brand">спа на Васильевском острове</Link> и <Link href="/massazh-golovy/" className="underline underline-offset-4 hover:text-brand">массаж головы</Link>.
+          </p>
 
           <section className="pb-4">
             <div className="rounded-[28px] bg-sand-soft border border-brand/10 p-8 md:p-10">
