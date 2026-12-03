@@ -534,14 +534,14 @@
       <name>Истова, Подарочный сертификат на любую сумму</name>
       <vendor>Истова</vendor>
       <url>https://istova.ru/podarochnyy-sertifikat/</url>
-      <price>6800</price>
+      <price>5000</price>
       <currencyId>RUR</currencyId>
       <categoryId>4</categoryId>
       <set-ids>s-cert</set-ids>
       <picture>https://istova.ru/feed-img/cert-any-2611.jpg</picture>
       <delivery>false</delivery>
       <pickup>false</pickup>
-      <description>Электронный или бумажный подарочный сертификат на любую сумму от 6 800 ₽ (стоимость самого короткого ритуала) или на конкретную программу. Оформляется онлайн или в салоне. Срок действия 6 месяцев.</description>
+      <description>Электронный или бумажный подарочный сертификат на любую сумму от 5 000 ₽ или на конкретную программу. Оформляется онлайн или в салоне. Срок действия 6 месяцев.</description>
       <sales_notes>Запись онлайн или по телефону. Оплата в салоне.</sales_notes>
       <param name="Адрес">Санкт-Петербург, ул. Беринга, 23 к. 2 (Васильевский остров)</param>
       <param name="Регион">Санкт-Петербург</param>
