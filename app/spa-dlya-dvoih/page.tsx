@@ -67,6 +67,10 @@ const FAQ = [
     a: "Да, это частый повод для визита: день рождения, годовщина, просто желание провести время вместе без телефонов. Записаться можно заранее на удобную дату.",
   },
   {
+    q: "Можно подарить спа для двоих на Новый год?",
+    a: "Да, сертификатом на парный ритуал: от 12 000 рублей за двоих. Электронный приходит на почту в день оформления, обычно в течение часа, бумажный в конверте забирают в салоне. Сертификат действует полгода, дату визита пара выбирает сама, поэтому не нужно подгадывать под январские праздники.",
+  },
+  {
     q: "Чем парный массаж для двоих отличается от двух записей подряд?",
     a: "Тем, что вы не ждёте друг друга. При двух обычных записях один проходит ритуал, второй сидит в лаунже, и вечер растягивается вдвое. В парном формате работают два мастера одновременно: начинаете вместе и заканчиваете вместе, а чай в финале пьёте уже вдвоём.",
   },
@@ -92,7 +96,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: URL },
-  keywords: ["спа для двоих спб", "спа для пары спб", "куда сходить вдвоем спб", "романтическое место спб", "Истова"],
+  keywords: ["спа для двоих спб", "спа для пары спб", "куда сходить вдвоем спб", "романтическое место спб", "сертификат спа для двоих спб", "спа для двоих на новый год", "Истова"],
   authors: [{ name: "Истова", url: SITE_URL }],
   robots: { index: true, follow: true },
   openGraph: {
@@ -216,6 +220,40 @@ export default function SpaDlyaDvoihPage() {
               </Link>
             </section>
           )}
+
+          {/* 03.12.2026: ссылка на сертификат. 03.12 «спа для двоих спб» опустился с 10 на 15 место,
+              а в декабре этот запрос подарочный: страница не вела на сертификат ничем, кроме строки в тексте. */}
+          <section className="pb-16">
+            <Link
+              href="/podarochnyy-sertifikat/"
+              className="group block overflow-hidden rounded-[28px] border border-brand/10 bg-sand-soft hover:border-brand/30 transition-all duration-500"
+            >
+              <div className="grid md:grid-cols-2">
+                <div className="p-8 md:p-10 flex flex-col justify-center order-2 md:order-1">
+                  <div className="text-[11px] uppercase tracking-[0.18em] text-brand/55 mb-3">
+                    К Новому году
+                  </div>
+                  <div className="font-display text-3xl text-brand mb-4">Сертификат на спа для двоих</div>
+                  <p className="text-sm text-brand-dark/75 leading-relaxed mb-6">
+                    Парный ритуал от 12 000 ₽ за двоих. Электронный приходит на почту в день оформления,
+                    бумажный в конверте забирают в салоне. Действует полгода, дату пара выбирает сама.
+                  </p>
+                  <span className="text-xs uppercase tracking-widest text-brand/70 group-hover:text-brand transition-colors pt-5 border-t border-brand/10">
+                    Оформить сертификат
+                  </span>
+                </div>
+                <div className="relative h-64 md:h-auto md:min-h-[300px] overflow-hidden order-1 md:order-2">
+                  <img
+                    src="/gallery/2026-12/sertifikat-yolka.webp"
+                    alt="Подарочный сертификат Истовы на спа для двоих у новогодней ёлки"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover object-[50%_60%] group-hover:scale-105 transition-transform duration-[900ms] ease-[cubic-bezier(0.23,1,0.32,1)]"
+                  />
+                </div>
+              </div>
+            </Link>
+          </section>
 
           <SplitBlock
             title="Спа-свидание, годовщина, выходной: когда приходят вдвоём"
