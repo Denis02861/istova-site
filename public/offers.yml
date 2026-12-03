@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-11-30T09:01:08+03:00">
+<yml_catalog date="2026-12-03T23:38:38+03:00">
   <shop>
     <name>Истова</name>
     <company>ИП Карасёв Денис Игоревич</company>
@@ -159,7 +159,7 @@
       <price>1300</price>
       <currencyId>RUR</currencyId>
       <categoryId>3</categoryId>
-      <set-ids>s-teplota,s-pr-tyazhest-i-tishina</set-ids>
+      <set-ids>s-teplota,s-pr-tyazhest-i-tishina,s-pr-teplye-kisti,s-pr-legkie-stopy,s-pr-teplye-stopy,s-pr-travyanoe-teplo</set-ids>
       <picture>https://istova.ru/feed-img/teplota-tyazhest-2611.jpg</picture>
       <delivery>false</delivery>
       <pickup>false</pickup>
@@ -180,7 +180,7 @@
       <price>2500</price>
       <currencyId>RUR</currencyId>
       <categoryId>3</categoryId>
-      <set-ids>s-teplota,s-pr-travyanoe-teplo</set-ids>
+      <set-ids>s-teplota,s-pr-travyanoe-teplo,s-pr-teplye-kisti,s-pr-legkie-stopy,s-pr-teplye-stopy,s-pr-tyazhest-i-tishina</set-ids>
       <picture>https://istova.ru/feed-img/teplota-travy-2611.jpg</picture>
       <delivery>false</delivery>
       <pickup>false</pickup>
@@ -201,7 +201,7 @@
       <price>2900</price>
       <currencyId>RUR</currencyId>
       <categoryId>3</categoryId>
-      <set-ids>s-teplota,s-pr-teplye-stopy</set-ids>
+      <set-ids>s-teplota,s-pr-teplye-stopy,s-pr-teplye-kisti,s-pr-legkie-stopy,s-pr-travyanoe-teplo,s-pr-tyazhest-i-tishina</set-ids>
       <picture>https://istova.ru/feed-img/teplota-stopy-t-2611.jpg</picture>
       <delivery>false</delivery>
       <pickup>false</pickup>
@@ -222,7 +222,7 @@
       <price>2200</price>
       <currencyId>RUR</currencyId>
       <categoryId>3</categoryId>
-      <set-ids>s-teplota,s-pr-legkie-stopy</set-ids>
+      <set-ids>s-teplota,s-pr-legkie-stopy,s-pr-teplye-kisti,s-pr-teplye-stopy,s-pr-travyanoe-teplo,s-pr-tyazhest-i-tishina</set-ids>
       <picture>https://istova.ru/feed-img/teplota-stopy-l-2611.jpg</picture>
       <delivery>false</delivery>
       <pickup>false</pickup>
@@ -243,7 +243,7 @@
       <price>2000</price>
       <currencyId>RUR</currencyId>
       <categoryId>3</categoryId>
-      <set-ids>s-teplota,s-pr-teplye-kisti</set-ids>
+      <set-ids>s-teplota,s-pr-teplye-kisti,s-pr-legkie-stopy,s-pr-teplye-stopy,s-pr-travyanoe-teplo,s-pr-tyazhest-i-tishina</set-ids>
       <picture>https://istova.ru/feed-img/teplota-kisti-2611.jpg</picture>
       <delivery>false</delivery>
       <pickup>false</pickup>
@@ -264,7 +264,7 @@
       <price>6500</price>
       <currencyId>RUR</currencyId>
       <categoryId>3</categoryId>
-      <set-ids>s-teplota,s-pr-obnovlenie-ukutyvanie</set-ids>
+      <set-ids>s-teplota,s-pr-obnovlenie-ukutyvanie,s-pr-obnovlenie,s-pr-ukutyvanie</set-ids>
       <picture>https://istova.ru/feed-img/teplota-obn-ukut-2611.jpg</picture>
       <delivery>false</delivery>
       <pickup>false</pickup>
@@ -285,7 +285,7 @@
       <price>4200</price>
       <currencyId>RUR</currencyId>
       <categoryId>3</categoryId>
-      <set-ids>s-teplota,s-pr-ukutyvanie</set-ids>
+      <set-ids>s-teplota,s-pr-ukutyvanie,s-pr-obnovlenie,s-pr-obnovlenie-ukutyvanie</set-ids>
       <picture>https://istova.ru/feed-img/teplota-ukutyvanie-2611.jpg</picture>
       <delivery>false</delivery>
       <pickup>false</pickup>
@@ -306,7 +306,7 @@
       <price>3500</price>
       <currencyId>RUR</currencyId>
       <categoryId>3</categoryId>
-      <set-ids>s-teplota,s-pr-obnovlenie</set-ids>
+      <set-ids>s-teplota,s-pr-obnovlenie,s-pr-ukutyvanie,s-pr-obnovlenie-ukutyvanie</set-ids>
       <picture>https://istova.ru/feed-img/teplota-obnovlenie-2611.jpg</picture>
       <delivery>false</delivery>
       <pickup>false</pickup>
@@ -327,7 +327,7 @@
       <price>3500</price>
       <currencyId>RUR</currencyId>
       <categoryId>3</categoryId>
-      <set-ids>s-teplota,s-pr-kamen,s-main</set-ids>
+      <set-ids>s-teplota,s-pr-kamen,s-main,s-pr-teplyy-massazh-tela,s-pr-energiya-kamnya,s-pr-tishina,s-pr-glubina</set-ids>
       <picture>https://istova.ru/feed-img/teplota-kamen-2611.jpg</picture>
       <delivery>false</delivery>
       <pickup>false</pickup>
@@ -348,7 +348,7 @@
       <price>4200</price>
       <currencyId>RUR</currencyId>
       <categoryId>3</categoryId>
-      <set-ids>s-teplota,s-pr-glubina,s-main</set-ids>
+      <set-ids>s-teplota,s-pr-glubina,s-main,s-pr-teplyy-massazh-tela,s-pr-energiya-kamnya,s-pr-tishina,s-pr-kamen</set-ids>
       <picture>https://istova.ru/feed-img/teplota-glubina-2611.jpg</picture>
       <delivery>false</delivery>
       <pickup>false</pickup>
@@ -369,7 +369,7 @@
       <price>2500</price>
       <currencyId>RUR</currencyId>
       <categoryId>3</categoryId>
-      <set-ids>s-teplota,s-pr-tishina,s-main</set-ids>
+      <set-ids>s-teplota,s-pr-tishina,s-main,s-pr-teplyy-massazh-tela,s-pr-energiya-kamnya,s-pr-glubina,s-pr-kamen</set-ids>
       <picture>https://istova.ru/feed-img/teplota-tishina-2611.jpg</picture>
       <delivery>false</delivery>
       <pickup>false</pickup>
@@ -390,7 +390,7 @@
       <price>6300</price>
       <currencyId>RUR</currencyId>
       <categoryId>3</categoryId>
-      <set-ids>s-teplota,s-pr-energiya-kamnya,s-main</set-ids>
+      <set-ids>s-teplota,s-pr-energiya-kamnya,s-main,s-pr-teplyy-massazh-tela,s-pr-tishina,s-pr-glubina,s-pr-kamen</set-ids>
       <picture>https://istova.ru/feed-img/teplota-stone-90-2611.jpg</picture>
       <delivery>false</delivery>
       <pickup>false</pickup>
@@ -411,7 +411,7 @@
       <price>4800</price>
       <currencyId>RUR</currencyId>
       <categoryId>3</categoryId>
-      <set-ids>s-teplota,s-pr-energiya-kamnya,s-main</set-ids>
+      <set-ids>s-teplota,s-pr-energiya-kamnya,s-main,s-pr-teplyy-massazh-tela,s-pr-tishina,s-pr-glubina,s-pr-kamen</set-ids>
       <picture>https://istova.ru/feed-img/teplota-stone-60-2611.jpg</picture>
       <delivery>false</delivery>
       <pickup>false</pickup>
@@ -432,7 +432,7 @@
       <price>6100</price>
       <currencyId>RUR</currencyId>
       <categoryId>3</categoryId>
-      <set-ids>s-teplota,s-pr-teplyy-massazh-tela,s-main</set-ids>
+      <set-ids>s-teplota,s-pr-teplyy-massazh-tela,s-main,s-pr-energiya-kamnya,s-pr-tishina,s-pr-glubina,s-pr-kamen</set-ids>
       <picture>https://istova.ru/feed-img/teplota-warm-90-2611.jpg</picture>
       <delivery>false</delivery>
       <pickup>false</pickup>
@@ -453,7 +453,7 @@
       <price>4500</price>
       <currencyId>RUR</currencyId>
       <categoryId>3</categoryId>
-      <set-ids>s-teplota,s-pr-teplyy-massazh-tela,s-main</set-ids>
+      <set-ids>s-teplota,s-pr-teplyy-massazh-tela,s-main,s-pr-energiya-kamnya,s-pr-tishina,s-pr-glubina,s-pr-kamen</set-ids>
       <picture>https://istova.ru/feed-img/teplota-warm-60-2611.jpg</picture>
       <delivery>false</delivery>
       <pickup>false</pickup>
@@ -516,7 +516,7 @@
       <price>21000</price>
       <currencyId>RUR</currencyId>
       <categoryId>2</categoryId>
-      <set-ids>s-dvoih,s-kedr-lada</set-ids>
+      <set-ids>s-dvoih,s-kedr-lada,s-cert</set-ids>
       <picture>https://istova.ru/feed-img/kedr-lada-pair-2611.jpg</picture>
       <delivery>false</delivery>
       <pickup>false</pickup>
@@ -557,7 +557,7 @@
       <price>14000</price>
       <currencyId>RUR</currencyId>
       <categoryId>2</categoryId>
-      <set-ids>s-dvoih,s-rodnik</set-ids>
+      <set-ids>s-dvoih,s-rodnik,s-zarya-telo,s-zarya-volosy,s-sumerki-telo,s-sumerki-volosy</set-ids>
       <picture>https://istova.ru/feed-img/rodnik-pair-2611.jpg</picture>
       <delivery>false</delivery>
       <pickup>false</pickup>
@@ -578,7 +578,7 @@
       <price>21000</price>
       <currencyId>RUR</currencyId>
       <categoryId>2</categoryId>
-      <set-ids>s-dvoih,s-lada</set-ids>
+      <set-ids>s-dvoih,s-lada,s-cert</set-ids>
       <picture>https://istova.ru/feed-img/lada-pair-2611.jpg</picture>
       <delivery>false</delivery>
       <pickup>false</pickup>
@@ -599,7 +599,7 @@
       <price>21000</price>
       <currencyId>RUR</currencyId>
       <categoryId>2</categoryId>
-      <set-ids>s-dvoih,s-kedr</set-ids>
+      <set-ids>s-dvoih,s-kedr,s-cert</set-ids>
       <picture>https://istova.ru/feed-img/kedr-pair-2611.jpg</picture>
       <delivery>false</delivery>
       <pickup>false</pickup>
@@ -620,7 +620,7 @@
       <price>12000</price>
       <currencyId>RUR</currencyId>
       <categoryId>2</categoryId>
-      <set-ids>s-dvoih,s-yav</set-ids>
+      <set-ids>s-dvoih,s-yav,s-cert</set-ids>
       <picture>https://istova.ru/feed-img/yav-pair-2611.jpg</picture>
       <delivery>false</delivery>
       <pickup>false</pickup>
@@ -641,7 +641,7 @@
       <price>16000</price>
       <currencyId>RUR</currencyId>
       <categoryId>2</categoryId>
-      <set-ids>s-dvoih,s-sumerki-volosy</set-ids>
+      <set-ids>s-dvoih,s-sumerki-volosy,s-zarya-telo,s-zarya-volosy,s-sumerki-telo,s-rodnik,s-kedr,s-lada,s-yav,s-kedr-lada,s-opora</set-ids>
       <picture>https://istova.ru/feed-img/sumerki-volosy-pair-2611.jpg</picture>
       <delivery>false</delivery>
       <pickup>false</pickup>
@@ -662,7 +662,7 @@
       <price>18000</price>
       <currencyId>RUR</currencyId>
       <categoryId>2</categoryId>
-      <set-ids>s-dvoih,s-sumerki-telo</set-ids>
+      <set-ids>s-dvoih,s-sumerki-telo,s-cert,s-zarya-telo,s-zarya-volosy,s-sumerki-volosy,s-rodnik,s-kedr,s-lada,s-yav,s-kedr-lada,s-opora</set-ids>
       <picture>https://istova.ru/feed-img/sumerki-telo-pair-2611.jpg</picture>
       <delivery>false</delivery>
       <pickup>false</pickup>
@@ -683,7 +683,7 @@
       <price>16000</price>
       <currencyId>RUR</currencyId>
       <categoryId>2</categoryId>
-      <set-ids>s-dvoih,s-zarya-volosy</set-ids>
+      <set-ids>s-dvoih,s-zarya-volosy,s-cert,s-zarya-telo,s-sumerki-telo,s-sumerki-volosy,s-rodnik,s-kedr,s-lada,s-yav,s-kedr-lada,s-opora</set-ids>
       <picture>https://istova.ru/feed-img/zarya-volosy-pair-2611.jpg</picture>
       <delivery>false</delivery>
       <pickup>false</pickup>
@@ -704,7 +704,7 @@
       <price>17000</price>
       <currencyId>RUR</currencyId>
       <categoryId>2</categoryId>
-      <set-ids>s-dvoih,s-zarya-telo</set-ids>
+      <set-ids>s-dvoih,s-zarya-telo,s-zarya-volosy,s-sumerki-telo,s-sumerki-volosy,s-rodnik,s-kedr,s-lada,s-yav,s-kedr-lada,s-opora</set-ids>
       <picture>https://istova.ru/feed-img/zarya-telo-pair-2611.jpg</picture>
       <delivery>false</delivery>
       <pickup>false</pickup>
@@ -725,7 +725,7 @@
       <price>7900</price>
       <currencyId>RUR</currencyId>
       <categoryId>1</categoryId>
-      <set-ids>s-programs,s-rodnik,s-land-massazh-golovy,s-land-yaponskoe-spa-dlya-golovy,s-land-spa-dlya-volos,s-land-spa-vasileostrovskiy</set-ids>
+      <set-ids>s-programs,s-rodnik,s-land-massazh-golovy,s-land-yaponskoe-spa-dlya-golovy,s-land-spa-dlya-volos,s-land-spa-vasileostrovskiy,s-zarya-telo,s-zarya-volosy,s-sumerki-telo,s-sumerki-volosy</set-ids>
       <picture>https://istova.ru/feed-img/rodnik-solo-2611.jpg</picture>
       <delivery>false</delivery>
       <pickup>false</pickup>
@@ -746,7 +746,7 @@
       <price>11900</price>
       <currencyId>RUR</currencyId>
       <categoryId>1</categoryId>
-      <set-ids>s-programs,s-lada,s-land-antistress,s-land-rasslablyayushchiy-massazh,s-land-spa-vasileostrovskiy</set-ids>
+      <set-ids>s-programs,s-lada,s-land-antistress,s-land-rasslablyayushchiy-massazh,s-land-spa-vasileostrovskiy,s-cert</set-ids>
       <picture>https://istova.ru/feed-img/lada-solo-2611.jpg</picture>
       <delivery>false</delivery>
       <pickup>false</pickup>
@@ -767,7 +767,7 @@
       <price>11900</price>
       <currencyId>RUR</currencyId>
       <categoryId>1</categoryId>
-      <set-ids>s-programs,s-kedr,s-land-antistress,s-land-rasslablyayushchiy-massazh,s-land-spa-vasileostrovskiy</set-ids>
+      <set-ids>s-programs,s-kedr,s-land-antistress,s-land-rasslablyayushchiy-massazh,s-land-spa-vasileostrovskiy,s-cert</set-ids>
       <picture>https://istova.ru/feed-img/kedr-solo-2611.jpg</picture>
       <delivery>false</delivery>
       <pickup>false</pickup>
@@ -788,7 +788,7 @@
       <price>6500</price>
       <currencyId>RUR</currencyId>
       <categoryId>1</categoryId>
-      <set-ids>s-programs,s-opora,s-land-rasslablyayushchiy-massazh,s-land-antistress,s-land-spa-vasileostrovskiy</set-ids>
+      <set-ids>s-programs,s-opora,s-land-rasslablyayushchiy-massazh,s-land-antistress,s-land-spa-vasileostrovskiy,s-cert</set-ids>
       <picture>https://istova.ru/feed-img/opora-solo-2611.jpg</picture>
       <delivery>false</delivery>
       <pickup>false</pickup>
@@ -809,7 +809,7 @@
       <price>6800</price>
       <currencyId>RUR</currencyId>
       <categoryId>1</categoryId>
-      <set-ids>s-programs,s-yav,s-land-massazh-golovy,s-land-yaponskoe-spa-dlya-golovy,s-land-spa-dlya-volos,s-land-antistress,s-land-spa-vasileostrovskiy</set-ids>
+      <set-ids>s-programs,s-yav,s-land-massazh-golovy,s-land-yaponskoe-spa-dlya-golovy,s-land-spa-dlya-volos,s-land-antistress,s-land-spa-vasileostrovskiy,s-cert</set-ids>
       <picture>https://istova.ru/feed-img/yav-solo-2611.jpg</picture>
       <delivery>false</delivery>
       <pickup>false</pickup>
@@ -830,7 +830,7 @@
       <price>8500</price>
       <currencyId>RUR</currencyId>
       <categoryId>1</categoryId>
-      <set-ids>s-programs,s-sumerki-volosy,s-land-massazh-golovy,s-land-yaponskoe-spa-dlya-golovy,s-land-spa-dlya-volos,s-land-antistress,s-land-rasslablyayushchiy-massazh</set-ids>
+      <set-ids>s-programs,s-sumerki-volosy,s-land-massazh-golovy,s-land-yaponskoe-spa-dlya-golovy,s-land-spa-dlya-volos,s-land-antistress,s-land-rasslablyayushchiy-massazh,s-zarya-telo,s-zarya-volosy,s-sumerki-telo,s-rodnik,s-kedr,s-lada,s-yav,s-kedr-lada,s-opora</set-ids>
       <picture>https://istova.ru/feed-img/sumerki-volosy-solo-2611.jpg</picture>
       <delivery>false</delivery>
       <pickup>false</pickup>
@@ -851,7 +851,7 @@
       <price>9900</price>
       <currencyId>RUR</currencyId>
       <categoryId>1</categoryId>
-      <set-ids>s-programs,s-sumerki-telo,s-land-antistress,s-land-rasslablyayushchiy-massazh,s-land-spa-vasileostrovskiy</set-ids>
+      <set-ids>s-programs,s-sumerki-telo,s-land-antistress,s-land-rasslablyayushchiy-massazh,s-land-spa-vasileostrovskiy,s-cert,s-zarya-telo,s-zarya-volosy,s-sumerki-volosy,s-rodnik,s-kedr,s-lada,s-yav,s-kedr-lada,s-opora</set-ids>
       <picture>https://istova.ru/feed-img/sumerki-telo-solo-2611.jpg</picture>
       <delivery>false</delivery>
       <pickup>false</pickup>
@@ -872,7 +872,7 @@
       <price>8500</price>
       <currencyId>RUR</currencyId>
       <categoryId>1</categoryId>
-      <set-ids>s-programs,s-zarya-volosy,s-land-massazh-golovy,s-land-yaponskoe-spa-dlya-golovy,s-land-spa-dlya-volos,s-land-spa-vasileostrovskiy</set-ids>
+      <set-ids>s-programs,s-zarya-volosy,s-land-massazh-golovy,s-land-yaponskoe-spa-dlya-golovy,s-land-spa-dlya-volos,s-land-spa-vasileostrovskiy,s-cert,s-zarya-telo,s-sumerki-telo,s-sumerki-volosy,s-rodnik,s-kedr,s-lada,s-yav,s-kedr-lada,s-opora</set-ids>
       <picture>https://istova.ru/feed-img/zarya-volosy-solo-2611.jpg</picture>
       <delivery>false</delivery>
       <pickup>false</pickup>
@@ -893,7 +893,7 @@
       <price>8900</price>
       <currencyId>RUR</currencyId>
       <categoryId>1</categoryId>
-      <set-ids>s-programs,s-zarya-telo</set-ids>
+      <set-ids>s-programs,s-zarya-telo,s-zarya-volosy,s-sumerki-telo,s-sumerki-volosy,s-rodnik,s-kedr,s-lada,s-yav,s-kedr-lada,s-opora</set-ids>
       <picture>https://istova.ru/feed-img/zarya-telo-solo-2611.jpg</picture>
       <delivery>false</delivery>
       <pickup>false</pickup>
