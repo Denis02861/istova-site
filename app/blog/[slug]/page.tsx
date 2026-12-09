@@ -252,7 +252,11 @@ export default async function ArticlePage({
               Хочется попробовать head spa?
             </h2>
             <p className="text-base text-brand-dark/80 leading-relaxed max-w-xl mx-auto mb-8">
-              Запишитесь в Истову на Васильевском острове. Мастер поможет выбрать ритуал под ваше состояние и подскажет, с чего начать.
+              Запишитесь в Истову —{" "}
+              <Link href="/spa-vasileostrovskiy/" className="underline underline-offset-2 decoration-brand/30 hover:decoration-brand">
+                спа на Васильевском острове
+              </Link>
+              . Мастер поможет выбрать ритуал под ваше состояние и подскажет, с чего начать.
             </p>
             <TrackedLink
               goal="BOOKING_CLICK"
@@ -262,6 +266,15 @@ export default async function ArticlePage({
             >
               Записаться на ритуал
             </TrackedLink>
+            {article.landing && (
+              <p className="mt-6 text-sm text-brand-dark/70">
+                Все форматы и цены:{" "}
+                <Link href={article.landing.href} className="underline hover:text-brand">
+                  {article.landing.text}
+                </Link>
+                .
+              </p>
+            )}
             {linkedProgram && (
               <p className="mt-6 text-sm text-brand-dark/70">
                 Ближе всего к теме статьи программа{" "}

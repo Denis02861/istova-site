@@ -4,17 +4,24 @@ import Header from "../components/Header";
 import TrackedLink from "../components/TrackedLink";
 import Footer from "../components/Footer";
 import LandingHero from "../components/LandingHero";
-import { SplitBlock, PhotoStrip, ProgramCards, FeatureRow, FaqBlock, ShortAnswer } from "../components/LandingBlocks";
+import Reviews from "../components/Reviews";
+import { SplitBlock, PhotoStrip, ProgramCards, FeatureRow, FaqBlock, ShortAnswer, PriceCards } from "../components/LandingBlocks";
 import { programs } from "../lib/programs-data";
+import { practices, priceLine } from "../lib/practices-data";
+import { RATING } from "../lib/rating";
 
 const SITE_URL = "https://istova.ru";
 const URL = `${SITE_URL}/massazh-golovy/`;
 // 26.11.2026: цена в title (по «массаж головы спб» мы 11-е, соседи в выдаче с ценой) и блок «Коротко».
-const TITLE = "Массаж головы в СПб — спа-массаж от 6 800 ₽ | Истова";
+// 09.12.2026: самый дешёвый вход — практика «Тишина» (20 мин, 2 500 ₽), раньше страница её прятала
+// и писала «отдельно не продаётся»; Яндекс ставил эту фразу в сниппет. Цены берём из practices-data.
+const TISHINA = practices.find((p) => p.slug === "tishina")!;
+const GLUBINA = practices.find((p) => p.slug === "glubina")!;
+const TITLE = `Массаж головы в СПб — от ${TISHINA.variants[0].price}, ${RATING.value},0 на Картах | Истова`;
 const SHORT =
-  "Массаж головы в Истове — это спа-массаж с тёплой водой на «золотой дуге». Пока вода течёт по коже головы, мастер работает с головой, шеей и плечами, потом уход Davines и сушка волос. В зависимости от программы это от 75 до 150 минут и от 6 800 ₽. Ближе всего к классическому head spa ритуалы ЯВЬ, ЗАРЯ и СУМЕРКИ для волос. Истова на Васильевском острове, ул. Беринга, 23 к. 2, десять минут от метро Приморская, каждый день с 10 до 22.";
+  `Массаж головы в Истове стоит от ${TISHINA.variants[0].price}: практика «Тишина» — 20 минут массажа кожи головы руками и гребнями. «Глубина» — 40 минут, лицо, шея и голова, ${GLUBINA.variants[0].price}. Спа-массаж головы с тёплой водой на «золотой дуге», уходом Davines и сушкой волос входит в ритуалы от 75 до 150 минут и от 6 800 ₽; ближе всего к классическому head spa ЯВЬ, ЗАРЯ и СУМЕРКИ для волос. Истова на Васильевском острове, ул. Беринга, 23 к. 2, десять минут от метро Приморская, каждый день с 10 до 22.`;
 const DESCRIPTION =
-  "Спа-массаж головы 75–150 минут: тёплая вода «золотой дуги», работа с шеей и плечами, уход Davines, сушка волос в финале. От 6800 ₽, м. Приморская.";
+  `Массаж головы в СПб: 20 минут руками и гребнями — ${TISHINA.variants[0].price}, спа-ритуалы с тёплой водой «золотой дуги» 75–150 минут — от 6 800 ₽. ${RATING.value},0 на Яндекс Картах, м. Приморская.`;
 
 const SLUGS = ["zarya-volosy", "sumerki-volosy", "rodnik", "yav"];
 const HEAD_PROGRAMS = programs.filter((p) => SLUGS.includes(p.slug));
@@ -29,7 +36,7 @@ const PHOTOS: Record<string, string> = {
 const FAQ = [
   {
     q: "Сколько стоит массаж головы в СПб?",
-    a: "В Истове массаж кожи головы входит в спа-ритуалы, а не продаётся отдельной короткой процедурой. Стоимость зависит от программы и начинается от 6800 рублей. Точную цену под ваш запрос подскажет администратор при записи.",
+    a: `От ${TISHINA.variants[0].price.replace(" ₽", " рублей")}: практика «Тишина» — 20 минут массажа кожи головы руками и гребнями. «Глубина» — 40 минут, лицо, шея и голова, ${GLUBINA.variants[0].price.replace(" ₽", " рублей")}. Массаж головы с тёплой водой «золотой дуги», уходом Davines и сушкой волос входит в спа-ритуалы от 75 минут и от 6 800 рублей.`,
   },
   {
     q: "Что такое массаж головы водой?",
@@ -72,7 +79,10 @@ export default function MassazhGolovyPage() {
     "@context": "https://schema.org", "@type": "Service", "@id": `${URL}#service`,
     serviceType: "Массаж головы", name: "Спа-массаж головы в Санкт-Петербурге", description: DESCRIPTION,
     provider: { "@id": `${SITE_URL}/#organization` }, areaServed: { "@type": "City", name: "Санкт-Петербург" }, url: URL,
-    offers: { "@type": "Offer", price: "6800", priceCurrency: "RUB", availability: "https://schema.org/InStock", url: URL },
+    offers: {
+      "@type": "AggregateOffer", lowPrice: TISHINA.variants[0].price.replace(/\D/g, ""), priceCurrency: "RUB",
+      offerCount: 2 + HEAD_PROGRAMS.length, availability: "https://schema.org/InStock", url: URL,
+    },
     inLanguage: "ru-RU",
   };
   const FAQ_JSONLD = {
@@ -100,7 +110,7 @@ export default function MassazhGolovyPage() {
           title="Массаж головы"
           lead="Спокойный спа-массаж для тех, кто много думает и к вечеру ощущает тяжесть в затылке и шее. Мягкие техники, тёплая вода, уход за волосами и тишина, в которой можно наконец ни о чём не думать."
           ctaFrom="massazh_golovy_hero"
-          priceHint="от 6800 ₽ · 75-150 минут"
+          priceHint={`от ${TISHINA.variants[0].price} · 20–150 минут`}
         />
 
         <div className="container mx-auto px-6 max-w-5xl">
@@ -111,6 +121,15 @@ export default function MassazhGolovyPage() {
           </nav>
 
           <ShortAnswer text={SHORT} />
+
+          <PriceCards
+            title="Сколько стоит массаж головы"
+            items={[
+              { name: "Тишина", text: TISHINA.desc, prices: priceLine(TISHINA), href: `/praktiki/${TISHINA.slug}/` },
+              { name: "Глубина", text: GLUBINA.desc, prices: priceLine(GLUBINA), href: `/praktiki/${GLUBINA.slug}/` },
+              { name: "Спа-ритуал с водой", text: "Массаж головы под тёплой водой «золотой дуги», шея и плечи, уход Davines, сушка волос.", prices: "75–150 мин — от 6 800 ₽", href: "#programmy" },
+            ]}
+          />
 
           <SplitBlock
             title="Что это"
@@ -148,7 +167,9 @@ export default function MassazhGolovyPage() {
             caption="Уходит тяжесть в голове, ночью легче засыпается, мысли становятся тише"
           />
 
-          <ProgramCards title="Программы с массажем головы" programs={HEAD_PROGRAMS} photos={PHOTOS} />
+          <div id="programmy" className="scroll-mt-24">
+            <ProgramCards title="Программы с массажем головы" programs={HEAD_PROGRAMS} photos={PHOTOS} />
+          </div>
 
           <SplitBlock
             title="Как проходит"
@@ -169,7 +190,7 @@ export default function MassazhGolovyPage() {
                   { href: "/blog/chto-takoe-head-spa/", t: "Что такое head spa", d: "Формат простыми словами" },
                   { href: "/yaponskoe-spa-dlya-golovy/", t: "Японское спа для головы", d: "Head spa японского формата" },
                   { href: "/spa-dlya-volos/", t: "Спа для волос", d: "Когда важнее не расслабление, а уход" },
-                  { href: "/blog/kak-snizit-kortizol/", t: "Массаж и кортизол", d: "Что показали исследования" },
+                  { href: "/blog/massazh-golovy-i-stress/", t: "Массаж головы и стресс", d: "Что показали исследования" },
                   { href: "/blog/vypadenie-volos-i-massazh-golovy/", t: "Массаж и волосы", d: "Честно про то, чего ждать не стоит" },
                   { href: "/blog/piling-kozhi-golovy/", t: "Пилинг кожи головы", d: "Зачем нужен и как часто его делать" },
                 ].map((l) => (
@@ -187,11 +208,13 @@ export default function MassazhGolovyPage() {
           <FaqBlock items={FAQ} />
         </div>
 
+        <Reviews />
+
         <section className="bg-brand text-sand">
           <div className="container mx-auto px-6 max-w-3xl py-20 text-center">
             <h2 className="font-display text-3xl md:text-4xl mb-5">Записаться на массаж головы</h2>
             <p className="text-base text-sand/80 leading-relaxed mb-9">
-              Истова на Васильевском острове, ул. Беринга, 23 к. 2, десять минут пешком от метро Приморская.
+              Истова — <Link href="/spa-vasileostrovskiy/" className="underline underline-offset-4 decoration-sand/40 hover:decoration-sand">спа на Васильевском острове</Link>, ул. Беринга, 23 к. 2, десять минут пешком от метро Приморская.
               Мастер поможет выбрать ритуал под ваше состояние.
             </p>
             <div className="flex flex-wrap justify-center gap-4">

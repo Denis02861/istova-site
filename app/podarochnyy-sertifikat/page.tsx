@@ -234,7 +234,7 @@ export default function SertifikatPage() {
               <div className="grid sm:grid-cols-3 gap-5">
                 {[
                   { href: "/spa-dlya-dvoih/", t: "Спа для двоих", d: "Парные ритуалы в смежных кабинетах" },
-                  { href: "/massazh-golovy/", t: "Массаж головы и head spa", d: "Азиатская техника с водной дугой" },
+                  { href: "/massazh-golovy/", t: "Массаж головы в СПб", d: "Азиатская техника с водной дугой" },
                   { href: "/programs/", t: "Все ритуалы", d: "Девять программ с ценами и длительностью" },
                   { href: "/kak-prohodit/", t: "Как проходит визит", d: "От двери до чая, по шагам" },
                   { href: "/blog/chto-takoe-head-spa/", t: "Что такое head spa", d: "Откуда пришла техника и как проходит" },

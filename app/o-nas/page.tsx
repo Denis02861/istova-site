@@ -162,7 +162,7 @@ export default function ONasPage() {
                 {[
                   { href: "/programs/", t: "Все ритуалы", d: "Девять программ с ценами и длительностью" },
                   { href: "/kak-prohodit/", t: "Как проходит визит", d: "От двери до чая, по шагам" },
-                  { href: "/massazh-golovy/", t: "Массаж головы и head spa", d: "Главное направление Истовы" },
+                  { href: "/massazh-golovy/", t: "Массаж головы в СПб", d: "Главное направление Истовы" },
                   { href: "/spa-vasileostrovskiy/", t: "Спа на Васильевском", d: "Адрес, дорога от метро, парковка" },
                   { href: "/podarochnyy-sertifikat/", t: "Подарочный сертификат", d: "На сумму или на конкретный ритуал" },
                   { href: "/blog/chto-takoe-head-spa/", t: "Что такое head spa", d: "Откуда пришла техника и как проходит" },

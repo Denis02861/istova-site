@@ -7,6 +7,8 @@ import TrackedLink from "../../components/TrackedLink";
 import Footer from "../../components/Footer";
 
 const SITE_URL = "https://istova.ru";
+// Практики, которые по смыслу массаж головы: ссылкой отдают запрос посадочной /massazh-golovy/ (09.12.2026).
+const HEAD_MASSAGE_SLUGS = ["tishina", "glubina"];
 
 export function generateStaticParams() {
   return practices.map((p) => ({ slug: p.slug }));
@@ -186,6 +188,15 @@ export default async function PracticePage({ params }: { params: Promise<{ slug:
               </Link>
               .
             </p>
+            {HEAD_MASSAGE_SLUGS.includes(p.slug) && (
+              <p className="font-sans text-base text-brand-dark/85 leading-relaxed mt-4">
+                Все форматы и цены —{" "}
+                <Link href="/massazh-golovy/" className="underline underline-offset-2 decoration-brand/30 hover:decoration-brand">
+                  массаж головы в СПб
+                </Link>
+                : от 20 минут руками и гребнями до спа-ритуалов с тёплой водой.
+              </p>
+            )}
           </section>
 
           <section className="mb-16 border-t border-brand/10 pt-12">

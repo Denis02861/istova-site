@@ -33,7 +33,7 @@ export default function Space() {
             Каждая зона работает вместе с другими. Плавные переходы между теплом и прохладой.
             Отсюда складываются{" "}
             <a href="/massazh-golovy/" className="underline underline-offset-2 decoration-brand/30 hover:decoration-brand">
-              массаж головы и head spa
+              массаж головы в СПб
             </a>
             ,{" "}
             <a href="/rasslablyayushchiy-massazh/" className="underline underline-offset-2 decoration-brand/30 hover:decoration-brand">

@@ -2,7 +2,7 @@
 
 import BlurFade from "./magicui/BlurFade";
 
-const items = [
+const items: { src: string; title: string; tagline: string; tags: string[]; href?: string }[] = [
   {
     src: "/gallery/2026-11/duga-arka-v.webp",
     title: "Аква-медитация",
@@ -12,6 +12,8 @@ const items = [
   {
     src: "/gallery/2026-11/grebni-v.webp",
     title: "Массаж головы",
+    // 09.12.2026: карточка стала ссылкой — главная не давала /massazh-golovy/ ни одной ссылки из блока.
+    href: "/massazh-golovy/",
     tagline: "Точки, микроциркуляция, живые корни волос",
     // Было «снимает мигрень»: лечебное обещание, а мы не медицина (13.11.2026).
     tags: ["деревянные скребки", "лёгкость в голове"],
@@ -57,7 +59,15 @@ export default function HeadSpa() {
                 </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10 pointer-events-none" />
                 <div className="absolute bottom-0 left-0 right-0 p-6 md:p-7 text-sand">
-                  <h3 className="font-display text-2xl md:text-3xl mb-2 tracking-tight">{it.title}</h3>
+                  <h3 className="font-display text-2xl md:text-3xl mb-2 tracking-tight">
+                    {it.href ? (
+                      <a href={it.href} className="after:absolute after:inset-0 after:content-[''] underline-offset-4 decoration-sand/40 group-hover:underline">
+                        {it.title}
+                      </a>
+                    ) : (
+                      it.title
+                    )}
+                  </h3>
                   <p className="text-sm md:text-base text-sand/95 mb-3 leading-snug italic">{it.tagline}</p>
                   <div className="flex flex-wrap gap-x-3 gap-y-1 text-[10px] uppercase tracking-widest text-sand/70">
                     {it.tags.map((t) => <span key={t}>{t}</span>)}

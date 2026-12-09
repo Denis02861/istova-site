@@ -194,7 +194,7 @@ export default function VasileostrovskiyPage() {
               <div className="text-[11px] uppercase tracking-[0.18em] text-brand/55 mb-4">Ещё по теме</div>
               <div className="grid sm:grid-cols-3 gap-5">
                 {[
-                  { href: "/massazh-golovy/", t: "Массаж головы и head spa", d: "Азиатская техника с водной дугой" },
+                  { href: "/massazh-golovy/", t: "Массаж головы в СПб", d: "Азиатская техника с водной дугой" },
                   { href: "/spa-dlya-dvoih/", t: "Спа для двоих", d: "Парные ритуалы в смежных кабинетах" },
                   { href: "/rasslablyayushchiy-massazh/", t: "Расслабляющий массаж", d: "Когда напряжение копилось неделями" },
                   { href: "/blog/chto-takoe-head-spa/", t: "Что такое head spa", d: "Откуда пришла техника и как проходит" },
