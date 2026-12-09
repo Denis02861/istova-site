@@ -3,6 +3,7 @@ import Link from "next/link";
 import Header from "../components/Header";
 import TrackedLink from "../components/TrackedLink";
 import Footer from "../components/Footer";
+import Reviews from "../components/Reviews";
 import LandingHero from "../components/LandingHero";
 import { SplitBlock, PhotoStrip, ProgramCards, FeatureRow, FaqBlock, ShortAnswer } from "../components/LandingBlocks";
 import { programs } from "../lib/programs-data";
@@ -293,11 +294,17 @@ export default function SpaDlyaDvoihPage() {
           <FaqBlock items={FAQ} />
         </div>
 
+        <Reviews />
+
         <section className="bg-brand text-sand">
           <div className="container mx-auto px-6 max-w-3xl py-20 text-center">
             <h2 className="font-display text-3xl md:text-4xl mb-5">Записаться на спа для двоих</h2>
             <p className="text-base text-sand/80 leading-relaxed mb-9">
-              Истова на Васильевском острове, ул. Беринга, 23 к. 2, десять минут пешком от метро Приморская.
+              Истова —{" "}
+              <Link href="/spa-vasileostrovskiy/" className="underline underline-offset-4 decoration-sand/40 hover:decoration-sand">
+                спа на Васильевском острове
+              </Link>
+              , ул. Беринга, 23 к. 2, десять минут пешком от метро Приморская.
               Администратор поможет выбрать формат и время под вас двоих.
             </p>
             <div className="flex flex-wrap justify-center gap-4">

@@ -161,10 +161,10 @@ export default function Programs() {
       <div className="container mx-auto px-6">
         <div className="text-center mb-6"><span className="inline-block px-3 py-1 rounded-full border border-brand/20 text-[10px] uppercase tracking-[0.2em] text-brand/70 font-medium ">Программы</span></div>
         <h2 className="font-display text-4xl md:text-5xl text-brand mb-4 text-center tracking-tight">
-          8 ритуалов Истовы
+          9 ритуалов Истовы
         </h2>
         <p className="text-center text-brand-dark/70 mb-10 max-w-2xl mx-auto">
-          8 авторских ритуалов Истовы, у каждого свой темп, аромат и финал. Почти каждый можно
+          9 авторских ритуалов Истовы, у каждого свой темп, аромат и финал. Почти каждый можно
           пройти вдвоём в смежных кабинетах:{" "}
           {/* Контекстная ссылка с точным анкором. Раньше на страницу вели только
               меню и подвал, из-за чего Яндекс по запросу «спа для двоих» показывал

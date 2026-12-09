@@ -3,10 +3,12 @@ import Link from "next/link";
 import Header from "../components/Header";
 import TrackedLink from "../components/TrackedLink";
 import Footer from "../components/Footer";
+import Reviews from "../components/Reviews";
 import LandingHero from "../components/LandingHero";
 import { SplitBlock, PhotoStrip, ProgramCards, FeatureRow, FaqBlock, ShortAnswer, PriceCards } from "../components/LandingBlocks";
 import { programs } from "../lib/programs-data";
 import { practices, MASSAGE, priceLine, MASSAGE_LANDING } from "../lib/practices-data";
+import { RATING } from "../lib/rating";
 
 /**
  * Гео-посадочная под Васильевский остров.
@@ -20,8 +22,12 @@ import { practices, MASSAGE, priceLine, MASSAGE_LANDING } from "../lib/practices
 const SITE_URL = "https://istova.ru";
 const URL = `${SITE_URL}/spa-vasileostrovskiy/`;
 const TITLE = "Спа на Васильевском острове: ритуалы у м. Приморская | Истова";
+// 09.12.2026: на первый экран и в description — массаж от 4 300 ₽ (раньше стояло только «от 6500»
+// за ритуал, а по «массажу на Васильевском» соседи показывают цену массажа).
+const MASSAGE_PRICE = (MASSAGE.priceLine.match(/\d[\d\s\u00a0]*₽/) || [""])[0];
 const DESCRIPTION =
-  "Спа-пространство на Васильевском острове, 256 м², 10 минут пешком от м. Приморская. Спа для головы, массаж, финская сауна. От 6500 ₽, ул. Беринга, 23 к. 2.";
+  `Спа на Васильевском острове, 256 м², 10 минут пешком от м. Приморская. Массаж от ${MASSAGE_PRICE}, спа-ритуалы от 6 500 ₽, финская сауна. ${RATING.value},0 на Яндекс Картах, ул. Беринга, 23 к. 2.`;
+const YANDEX_ORG = "https://yandex.ru/maps/org/istova/63939829435/";
 
 // 26.11.2026: блок «Коротко» и раздел про массаж. «Массаж на васильевском острове» мы держим
 // на 5-м месте главной страницей, а здесь про массаж не было ни слова. Цены из practices-data.
@@ -62,7 +68,7 @@ const FAQ = [
   },
   {
     q: "Сколько стоит спа на Васильевском острове?",
-    a: "Ритуалы начинаются от 6500 рублей за 70 минут. Парные варианты — от 12 000 рублей за двоих. Точную цену под выбранную программу подскажет администратор при записи.",
+    a: `Расслабляющий массаж — от ${MASSAGE_PRICE.replace(" ₽", " рублей")} за 60 минут. Спа-ритуалы начинаются от 6 500 рублей за 70 минут, парные — от 12 000 рублей за двоих. Точную цену под выбранную программу подскажет администратор при записи.`,
   },
 ];
 
@@ -97,7 +103,7 @@ export default function VasileostrovskiyPage() {
       { "@type": "City", name: "Санкт-Петербург" },
     ],
     url: URL,
-    offers: { "@type": "Offer", price: "6500", priceCurrency: "RUB", availability: "https://schema.org/InStock", url: URL },
+    offers: { "@type": "AggregateOffer", lowPrice: MASSAGE_PRICE.replace(/\D/g, ""), priceCurrency: "RUB", availability: "https://schema.org/InStock", url: URL },
     inLanguage: "ru-RU",
   };
   const FAQ_JSONLD = {
@@ -125,7 +131,7 @@ export default function VasileostrovskiyPage() {
           title="Спа на Васильевском острове"
           lead="256 м² тишины на севере Васильевского. Спа для головы, массаж, финская сауна и чай в лаунже, без соседства с проходной улицей."
           ctaFrom="vasileostrovskiy_hero"
-          priceHint="от 6500 ₽ · ул. Беринга, 23 к. 2"
+          priceHint={`массаж от ${MASSAGE_PRICE} · ритуалы от 6 500 ₽`}
         />
 
         <div className="container mx-auto px-6 max-w-5xl">
@@ -182,7 +188,8 @@ export default function VasileostrovskiyPage() {
             title="Что рядом на острове"
             flip
             paragraphs={[
-              "Гости часто совмещают визит с прогулкой: от нас недалеко до набережной и парка 300-летия. После ритуала это работает лучше, чем сразу нырять обратно в дела.",
+              // 09.12.2026: убран «парк 300-летия» — он в Приморском районе, не на острове.
+              "Гости часто совмещают визит с прогулкой: от нас недалеко до набережной. После ритуала это работает лучше, чем сразу нырять обратно в дела.",
               "Если вы живёте на Васильевском, дорога занимает считанные минуты, и спа перестаёт быть событием, ради которого надо выкраивать полдня. Многие приходят раз в две-три недели просто потому, что близко.",
             ]}
             photo="/gallery/2026-11/chay.webp"
@@ -215,12 +222,18 @@ export default function VasileostrovskiyPage() {
           <FaqBlock items={FAQ} />
         </div>
 
+        <Reviews />
+
         <section className="bg-brand text-sand">
           <div className="container mx-auto px-6 max-w-3xl py-20 text-center">
             <h2 className="font-display text-3xl md:text-4xl mb-5">Записаться на Васильевском</h2>
             <p className="text-base text-sand/80 leading-relaxed mb-9">
               Санкт-Петербург, ул. Беринга, 23 к. 2. Десять минут пешком от метро Приморская.
-              Администратор поможет выбрать ритуал и время.
+              Администратор поможет выбрать ритуал и время.{" "}
+              <a href={YANDEX_ORG} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 decoration-sand/40 hover:decoration-sand">
+                Истова на Яндекс Картах
+              </a>
+              : маршрут и отзывы.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <TrackedLink

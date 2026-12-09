@@ -3,6 +3,7 @@ import Link from "next/link";
 import Header from "../components/Header";
 import TrackedLink from "../components/TrackedLink";
 import Footer from "../components/Footer";
+import Reviews from "../components/Reviews";
 import LandingHero from "../components/LandingHero";
 import { SplitBlock, PhotoStrip, ProgramCards, FeatureRow, FaqBlock, ShortAnswer, PriceCards } from "../components/LandingBlocks";
 import { programs } from "../lib/programs-data";
@@ -181,6 +182,8 @@ export default function RelaxMassagePage() {
 
           <FaqBlock items={FAQ} />
         </div>
+
+        <Reviews />
 
         <section className="bg-brand text-sand">
           <div className="container mx-auto px-6 max-w-3xl py-20 text-center">
