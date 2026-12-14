@@ -28,12 +28,14 @@ export const BLOG_COVERS: Record<string, string> = {
   "chto-takoe-head-spa": "/gallery/2026-11/mytie-golovy.webp",
 
   // подарки
-  "podarok-na-novyy-god": "/gallery/2026-09/dvoe-parallelno.webp",
+  // 14.12.2026 (Денис): пара в сауне вместо мытья головы — под «подарок вдвоём»
+  "podarok-na-novyy-god": "/gallery/2026-09/sauna-dvoe.webp",
 };
 
 /** Фото-врезка в середине длинной статьи. Запасной вариант, если для slug не задано. */
 export const BLOG_INLINE: Record<string, string> = {
-  "podarok-na-novyy-god": "/gallery/2026-12/sertifikat-yolka.webp",
+  // горизонтальный кадр с карточкой по центру: вертикальный в полосе врезки показывал угол конверта (14.12.2026)
+  "podarok-na-novyy-god": "/gallery/2026-12/sertifikat-yolka-wide.webp",
   "zhirnaya-kozha-golovy": "/gallery/2026-11/mytie-golovy.webp",
   "zud-i-shelushenie-kozhi-golovy": "/gallery/2026-11/kamennaya-maska.webp",
   "piling-kozhi-golovy": "/gallery/2026-11/duga.webp",
