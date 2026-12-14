@@ -26,10 +26,14 @@ export const BLOG_COVERS: Record<string, string> = {
   "sheya-posle-raboty": "/gallery/2026-11/massazh-litsa.webp",
   "poyushchie-chashi": "/gallery/2026-11/poyushchaya-chasha.webp",
   "chto-takoe-head-spa": "/gallery/2026-11/mytie-golovy.webp",
+
+  // подарки
+  "podarok-na-novyy-god": "/gallery/2026-09/dvoe-parallelno.webp",
 };
 
 /** Фото-врезка в середине длинной статьи. Запасной вариант, если для slug не задано. */
 export const BLOG_INLINE: Record<string, string> = {
+  "podarok-na-novyy-god": "/gallery/2026-12/sertifikat-yolka.webp",
   "zhirnaya-kozha-golovy": "/gallery/2026-11/mytie-golovy.webp",
   "zud-i-shelushenie-kozhi-golovy": "/gallery/2026-11/kamennaya-maska.webp",
   "piling-kozhi-golovy": "/gallery/2026-11/duga.webp",
