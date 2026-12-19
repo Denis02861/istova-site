@@ -49,7 +49,7 @@ export default function Hero() {
             <span aria-hidden className="text-brand/30">·</span>
             <a href="#reviews" className="inline-flex items-center gap-1.5 underline-offset-4 hover:underline">
               <span aria-hidden className="text-[#c9a25e]">★</span>
-              <span className="tabular-nums">5,0</span> на Яндекс Картах, {RATING.count} {plural(RATING.count, "оценка", "оценки", "оценок")}
+              <span className="tabular-nums">5,0</span> · {RATING.count} {plural(RATING.count, "отзыв", "отзыва", "отзывов")} на Яндекс Картах
             </a>
           </p>
         </BlurFade>
