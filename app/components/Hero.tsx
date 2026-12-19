@@ -44,9 +44,9 @@ export default function Hero() {
             7-м экране телефона, рейтинг на 23-м, а кто дошёл до ритуалов, записывается
             в 2-3 раза чаще (Метрика 19.11-18.12). */}
         <BlurFade instant delay={0.12} yOffset={12}>
-          <p className="text-sm md:text-base text-brand-dark/80 mb-10 flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+          <p className="text-sm md:text-base text-brand-dark/80 mb-10 flex flex-col sm:flex-row items-center justify-center gap-x-3 gap-y-1">
             <a href="#programs" className="underline-offset-4 hover:underline">9 ритуалов от 6 500 ₽</a>
-            <span aria-hidden className="text-brand/30">·</span>
+            <span aria-hidden className="hidden sm:inline text-brand/30">·</span>
             <a href="#reviews" className="inline-flex items-center gap-1.5 underline-offset-4 hover:underline">
               <span aria-hidden className="text-[#c9a25e]">★</span>
               <span className="tabular-nums">5,0</span> · {RATING.count} {plural(RATING.count, "отзыв", "отзыва", "отзывов")} на Яндекс Картах
