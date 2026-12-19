@@ -41,35 +41,29 @@ export default function CookieBanner() {
 
   if (!show) return null;
 
+  // С 19.12.2026 тонкая строка: прежняя карточка занимала треть экрана телефона снизу
+  // на каждом экране, пока не нажмут «Хорошо», и закрывала нижнюю панель с кнопками.
+  // На телефоне стоит над этой панелью (bottom-[76px]), на компьютере в углу.
   return (
     <div
       role="dialog"
       aria-label="Уведомление о файлах cookie"
-      className="fixed left-4 right-4 bottom-4 md:left-6 md:bottom-6 md:right-auto md:max-w-md z-[75] bg-sand-soft border border-brand/20 shadow-[0_20px_60px_-20px_rgba(116,68,54,0.35)] p-5 md:p-6"
+      className="fixed left-3 right-3 bottom-[calc(76px+env(safe-area-inset-bottom))] md:left-6 md:bottom-6 md:right-auto md:max-w-md z-[75] bg-sand-soft/95 backdrop-blur-md border border-brand/20 shadow-[0_12px_40px_-18px_rgba(116,68,54,0.35)] px-4 py-2.5 md:px-5 md:py-3 flex items-center gap-3"
     >
-      <p className="text-sm text-brand-dark/85 leading-relaxed mb-4">
-        Мы используем cookie и Яндекс.Метрику, чтобы понимать, как сайт помогает посетителям.
-        Продолжая пользоваться сайтом, вы соглашаетесь с этим и с{" "}
+      <p className="text-[11px] md:text-xs text-brand-dark/80 leading-snug flex-1">
+        Используем cookie и Яндекс.Метрику. Продолжая, вы соглашаетесь с{" "}
         <a href="/politika-obrabotki-personalnyh-dannyh/" className="underline hover:text-brand">
-          Политикой обработки персональных данных
+          политикой обработки данных
         </a>
         .
       </p>
-      <div className="flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          onClick={accept}
-          className="px-5 py-2 bg-brand text-sand text-sm uppercase tracking-widest hover:bg-brand-dark transition-colors"
-        >
-          Хорошо
-        </button>
-        <a
-          href="/politika-obrabotki-personalnyh-dannyh/"
-          className="text-xs uppercase tracking-widest text-brand/70 hover:text-brand pb-0.5 border-b border-brand/30"
-        >
-          Подробнее
-        </a>
-      </div>
+      <button
+        type="button"
+        onClick={accept}
+        className="shrink-0 px-4 py-1.5 bg-brand text-sand text-xs uppercase tracking-widest hover:bg-brand-dark transition-colors"
+      >
+        Хорошо
+      </button>
     </div>
   );
 }
