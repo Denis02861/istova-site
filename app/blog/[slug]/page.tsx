@@ -190,6 +190,44 @@ export default async function ArticlePage({
                   </section>
                 </Reveal>
 
+                {/* С 19.12.2026 врезка ритуала после второго раздела: из блога записываются 5% визитов
+                    против 10-14% со страниц услуг, а ссылка на ритуал стояла только в самом конце. */}
+                {i === 1 && linkedProgram && article.sections.length >= 3 && (
+                  <aside className="mt-10 rounded-[24px] border border-brand/15 bg-sand-soft p-6 md:p-7">
+                    <p className="text-[11px] uppercase tracking-[0.2em] text-brand/60 mb-2">Ритуал по теме статьи</p>
+                    <p className="font-display text-xl md:text-2xl text-brand leading-snug">{linkedProgram.name}</p>
+                    <p className="text-sm text-brand-dark/75 mt-2 leading-relaxed">{linkedProgram.teaser}</p>
+                    <p className="text-sm text-brand-dark/80 mt-3 tabular-nums">
+                      {linkedProgram.dur} · {linkedProgram.price}
+                    </p>
+                    <div className="flex flex-wrap gap-3 mt-5">
+                      <TrackedLink
+                        goal="BOOKING_CLICK"
+                        goalParams={{ from: "blog_mid", slug: article.slug }}
+                        href="/go/zapis/?from=page_blog_mid"
+                        rel="nofollow"
+                        className="inline-flex items-center justify-center px-6 py-2.5 bg-brand text-sand rounded-full text-sm font-medium hover:bg-brand-dark transition-colors"
+                      >
+                        Записаться
+                      </TrackedLink>
+                      <Link
+                        href={`/programs/${linkedProgram.slug}/`}
+                        className="inline-flex items-center justify-center px-6 py-2.5 border border-brand/30 text-brand rounded-full text-sm hover:border-brand transition-colors"
+                      >
+                        Подробнее о ритуале
+                      </Link>
+                    </div>
+                    {article.landing && (
+                      <p className="text-xs text-brand-dark/60 mt-4">
+                        Все форматы и цены:{" "}
+                        <Link href={article.landing.href} className="underline hover:text-brand">
+                          {article.landing.text}
+                        </Link>
+                      </p>
+                    )}
+                  </aside>
+                )}
+
                 {/* фото-врезка в середине длинной статьи */}
                 {i === 2 && inlineFor(article.slug) && (
                   <Reveal variant="fade">
