@@ -4,6 +4,15 @@ import { track } from "../lib/track";
 import NumberTicker from "./magicui/NumberTicker";
 import Aurora from "./magicui/Aurora";
 import BlurFade from "./magicui/BlurFade";
+import { RATING } from "../lib/rating";
+
+// 1 отзыв, 2 отзыва, 5 отзывов
+const plural = (n: number, one: string, few: string, many: string) => {
+  const m10 = n % 10, m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return one;
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+  return many;
+};
 
 export default function Hero() {
   return (
@@ -26,9 +35,23 @@ export default function Hero() {
         <BlurFade instant delay={0.1} yOffset={14}>
           {/* Видимый H1: тот же вид, что был у служебной строки, но заголовок
               теперь читают и гость, и поисковик. Раньше он стоял скрытым (sr-only). */}
-          <h1 className="text-xs md:text-sm tracking-widest uppercase text-brand/60 mb-12 font-normal">
+          <h1 className="text-xs md:text-sm tracking-widest uppercase text-brand/60 mb-5 font-normal">
             Head spa и спа для головы в Санкт-Петербурге · <span className="tabular-nums">256</span> м² · Васильевский
           </h1>
+        </BlurFade>
+
+        {/* С 19.12.2026: цена и рейтинг в первом экране. До этого цену видели только на
+            7-м экране телефона, рейтинг на 23-м, а кто дошёл до ритуалов, записывается
+            в 2-3 раза чаще (Метрика 19.11-18.12). */}
+        <BlurFade instant delay={0.12} yOffset={12}>
+          <p className="text-sm md:text-base text-brand-dark/80 mb-10 flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+            <a href="#programs" className="underline-offset-4 hover:underline">9 ритуалов от 6 500 ₽</a>
+            <span aria-hidden className="text-brand/30">·</span>
+            <a href="#reviews" className="inline-flex items-center gap-1.5 underline-offset-4 hover:underline">
+              <span aria-hidden className="text-[#c9a25e]">★</span>
+              <span className="tabular-nums">5,0</span> на Яндекс Картах, {RATING.count} {plural(RATING.count, "оценка", "оценки", "оценок")}
+            </a>
+          </p>
         </BlurFade>
 
         <BlurFade instant delay={0.15} yOffset={14}>
