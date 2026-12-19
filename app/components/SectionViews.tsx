@@ -5,7 +5,7 @@ import { useEffect } from "react";
 const YM_ID = 109992381;
 
 // Замер «до какого блока долистывают» на главной (с 19.12.2026).
-// Каждый блок main > section[id], впервые показанный хотя бы на треть, пишется в параметры
+// Каждый блок main > section[id], впервые поднявшийся в верхние 60% экрана, пишется в параметры
 // визита Метрики: section_view → «05_programs». Номер — место блока на странице, чтобы
 // отчёт сортировался сверху вниз. Один раз на блок за визит; целей не тратит.
 export default function SectionViews() {
@@ -30,7 +30,8 @@ export default function SectionViews() {
           }
         }
       },
-      { threshold: 0.3 }
+      // Блок засчитан, когда его край поднялся выше 60% высоты экрана: так срабатывают и высокие блоки
+      { threshold: 0, rootMargin: "0px 0px -40% 0px" }
     );
     sections.forEach((el) => io.observe(el));
     return () => io.disconnect();
