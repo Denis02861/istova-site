@@ -29,7 +29,7 @@ export default function Space() {
               Раньше на них вели только меню и подвал, поэтому по своим запросам
               Яндекс показывал главную вместо этих страниц (Топвизор, 18.09.2026:
               «расслабляющий спа массаж» 14 место, «спа массаж головы» 1, но кликов нет). */}
-          <p className="text-center text-brand-dark/70 mb-16 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-center text-brand-dark/70 mb-10 md:mb-16 max-w-2xl mx-auto leading-relaxed">
             Каждая зона работает вместе с другими. Плавные переходы между теплом и прохладой.
             Отсюда складываются{" "}
             <a href="/massazh-golovy/" className="underline underline-offset-2 decoration-brand/30 hover:decoration-brand">
@@ -46,11 +46,13 @@ export default function Space() {
             .
           </p>
         </BlurFade>
-        <Reveal stagger={140} className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 md:gap-7">
+        {/* С 19.12.2026 на телефоне лента с прокруткой вбок: шесть кадров 9:16 в столбик
+            занимали пять экранов. С планшета и компьютера сетка как была. */}
+        <Reveal stagger={140} className="flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-6 px-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-2 md:grid-cols-3 sm:gap-5 md:gap-7 sm:overflow-visible sm:mx-0 sm:px-0 sm:pb-0">
           {zones.map((z, i) => (
             <div
               key={i}
-              className="group relative aspect-[9/16] overflow-hidden soft-edge cursor-default"
+              className="group relative aspect-[9/16] overflow-hidden soft-edge cursor-default shrink-0 w-[62%] snap-center sm:w-auto"
               style={{ backgroundImage: `url(${z.img})` }}
             >
               {/* Изображение — плавный zoom при hover, без наклона */}
@@ -67,6 +69,7 @@ export default function Space() {
             </div>
           ))}
         </Reveal>
+        <p className="sm:hidden text-center text-xs text-brand/50 mt-4 tracking-wide">листайте вбок →</p>
       </div>
     </section>
   );
