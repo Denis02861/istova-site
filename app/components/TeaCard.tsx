@@ -119,6 +119,9 @@ function TeaRow({ img, name, desc }: { img: string; name: string; desc: string }
 }
 
 export default function TeaCard() {
+  // С 19.12.2026 на телефоне видно два сорта, остальные по кнопке: карта целиком
+  // занимала два экрана. Скрытые строки остаются в разметке, на компьютере видны все.
+  const [all, setAll] = useState(false);
   return (
     <section id="tea" className="bg-sand">
       <div className="bg-moss py-8">
@@ -135,10 +138,24 @@ export default function TeaCard() {
         </div>
 
         <div className="max-w-5xl mx-auto divide-y divide-brand/10">
-          {TEAS.map((t) => (
-            <TeaRow key={t.name} {...t} />
+          {TEAS.map((t, i) => (
+            <div key={t.name} className={i >= 2 && !all ? "hidden md:block" : ""}>
+              <TeaRow {...t} />
+            </div>
           ))}
         </div>
+
+        {!all && TEAS.length > 2 && (
+          <div className="md:hidden text-center mt-6">
+            <button
+              type="button"
+              onClick={() => setAll(true)}
+              className="inline-flex items-center gap-2 px-6 py-2.5 border border-brand/40 text-brand text-sm rounded-full hover:bg-brand hover:text-sand transition-colors"
+            >
+              Вся чайная карта · {TEAS.length}
+            </button>
+          </div>
+        )}
 
         <p className="text-center text-xs md:text-sm text-brand-dark/60 italic mt-14 max-w-xl mx-auto">
           Карта может меняться по сезону. Точный сорт на день визита администратор подберёт при встрече.

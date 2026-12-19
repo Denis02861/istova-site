@@ -57,7 +57,11 @@ export default function Teplota() {
   // переход по ссылке вида /#teplota-tishina: открываем нужную группу и подводим к практике
   useEffect(() => {
     const anchor = window.location.hash.replace("#teplota-", "");
-    if (!anchor || anchor === window.location.hash) return;
+    if (!anchor || anchor === window.location.hash) {
+      // С 19.12.2026 на телефоне все группы свёрнуты: раскрытая первая занимала два экрана
+      if (window.matchMedia("(max-width: 767px)").matches) setOpenSet(new Set());
+      return;
+    }
     const idx = groups.findIndex((g) => g.items.some((i) => i.anchor === anchor));
     if (idx < 0) return;
     setOpenSet((prev) => new Set(prev).add(idx));
