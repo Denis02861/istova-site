@@ -23,6 +23,7 @@ import CertificateOrder from "./components/CertificateOrder";
 import ScrollProgress from "./components/ScrollProgress";
 import SmoothScroll from "./components/SmoothScroll";
 import BookingSheet from "./components/BookingSheet";
+import SectionViews from "./components/SectionViews";
 
 export default function Page() {
   return (
@@ -59,6 +60,7 @@ export default function Page() {
       <ScrollProgress />
       <SmoothScroll />
       <BookingSheet />
+      <SectionViews />
     </>
   );
 }
