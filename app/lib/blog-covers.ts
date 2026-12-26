@@ -26,6 +26,8 @@ export const BLOG_COVERS: Record<string, string> = {
   "sheya-posle-raboty": "/gallery/2026-11/massazh-litsa.webp",
   "poyushchie-chashi": "/gallery/2026-11/poyushchaya-chasha.webp",
   "chto-takoe-head-spa": "/gallery/2026-11/mytie-golovy.webp",
+  // 26.12.2026: домашний массаж головы — кадр массажа головы на дуге без текста
+  "kak-sdelat-massazh-golovy-doma": "/gallery/2026-11/pennyy-massazh.webp",
 
   // подарки
   // 14.12.2026 (Денис): пара в сауне вместо мытья головы — под «подарок вдвоём»
@@ -34,6 +36,7 @@ export const BLOG_COVERS: Record<string, string> = {
 
 /** Фото-врезка в середине длинной статьи. Запасной вариант, если для slug не задано. */
 export const BLOG_INLINE: Record<string, string> = {
+  "kak-sdelat-massazh-golovy-doma": "/gallery/2026-11/massazh-golovy.webp",
   // горизонтальный кадр с карточкой по центру: вертикальный в полосе врезки показывал угол конверта (14.12.2026)
   "podarok-na-novyy-god": "/gallery/2026-12/sertifikat-yolka-wide.webp",
   "zhirnaya-kozha-golovy": "/gallery/2026-11/mytie-golovy.webp",
