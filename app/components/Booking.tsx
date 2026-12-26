@@ -46,6 +46,9 @@ export default function Booking() {
   const [comment, setComment] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [consent, setConsent] = useState(true);
+  const [hp, setHp] = useState("");
+  const startRef = useRef(Date.now());
+  const hpRef = useRef("");
   const [errorMsg, setErrorMsg] = useState("");
 
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -85,7 +88,7 @@ export default function Booking() {
       fetch(BOOKING_WEBHOOK, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: d.name, phone: d.phone, comment: d.comment, partial: true, src: leadSource() }),
+        body: JSON.stringify({ name: d.name, phone: d.phone, comment: d.comment, partial: true, src: leadSource(), website: hpRef.current }),
         keepalive: true,
         cache: "no-store",
       }).catch(() => {});
@@ -94,7 +97,8 @@ export default function Booking() {
 
   useEffect(() => {
     dataRef.current = { name, phone, comment };
-  }, [name, phone, comment]);
+    hpRef.current = hp;
+  }, [name, phone, comment, hp]);
 
   // Недозаявка при уходе со страницы (свернул/закрыл/переключил вкладку)
   useEffect(() => {
@@ -169,7 +173,7 @@ export default function Booking() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         cache: "no-store",
-        body: JSON.stringify({ name, phone, channel, comment, src: leadSource() }),
+        body: JSON.stringify({ name, phone, channel, comment, src: leadSource(), website: hp, t: Date.now() - startRef.current }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || data.ok === false) {
@@ -227,6 +231,10 @@ export default function Booking() {
             </div>
           ) : (
             <form onSubmit={onSubmit} className="space-y-4 text-left">
+          {/* ловушка для ботов: человек это поле не видит и не заполняет */}
+          <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true"
+            value={hp} onChange={(e) => setHp(e.target.value)}
+            style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }} />
               <input
                 ref={nameRef}
                 type="text"

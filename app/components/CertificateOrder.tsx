@@ -54,6 +54,8 @@ export default function CertificateOrder() {
   const [channel, setChannel] = useState("Не важно");
   const [wish, setWish] = useState("");
   const [consent, setConsent] = useState(true);
+  const [hp, setHp] = useState("");
+  const startRef = useRef(Date.now());
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
   const firstRef = useRef<HTMLButtonElement | null>(null);
@@ -130,7 +132,7 @@ export default function CertificateOrder() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         cache: "no-store",
-        body: JSON.stringify({ name, phone, channel, comment: lines.join("\n"), kind: "certificate", src: leadSource() }),
+        body: JSON.stringify({ name, phone, channel, comment: lines.join("\n"), kind: "certificate", src: leadSource(), website: hp, t: Date.now() - startRef.current }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || data.ok === false) throw new Error(data.error || "Ошибка отправки");
@@ -182,6 +184,10 @@ export default function CertificateOrder() {
           </div>
         ) : (
           <form onSubmit={onSubmit} className="space-y-4">
+          {/* ловушка для ботов: человек это поле не видит и не заполняет */}
+          <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true"
+            value={hp} onChange={(e) => setHp(e.target.value)}
+            style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }} />
             <h2 className="font-display text-2xl md:text-3xl pr-8">Заказать сертификат</h2>
             <p className="text-sm text-brand/70 leading-relaxed">
               Заполните, что знаете. Администратор свяжется с вами и оформит сертификат.
