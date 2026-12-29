@@ -18,6 +18,7 @@ const STATIC_PAGES: { path: string; priority: number; changefreq: MetadataRoute.
   { path: "/rasslablyayushchiy-massazh/", priority: 0.9, changefreq: "monthly" },
   { path: "/spa-vasileostrovskiy/", priority: 0.9, changefreq: "monthly" },
   { path: "/podarochnyy-sertifikat/", priority: 0.9, changefreq: "monthly" },
+  { path: "/ceny/", priority: 0.9, changefreq: "monthly" },
   { path: "/praktiki/", priority: 0.85, changefreq: "monthly" },
   { path: "/o-nas/", priority: 0.85, changefreq: "yearly" },
   { path: "/kak-prohodit/", priority: 0.85, changefreq: "monthly" },

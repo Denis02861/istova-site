@@ -10,6 +10,7 @@ const NAV = [
   { href: "#concept", label: "О нас" },
   { href: "#ritual", label: "Ритуал" },
   { href: "#programs", label: "Программы" },
+  { href: "/ceny/", label: "Цены" },
   { href: "/massazh-golovy/", label: "Массаж головы" },
   { href: "/spa-dlya-dvoih/", label: "Для двоих" },
   { href: "#tea", label: "Чай" },
