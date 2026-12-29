@@ -36,6 +36,7 @@ export default function Footer() {
               <li><a href="/spa-dlya-dvoih/" className="hover:text-sand">Спа для двоих</a></li>
               <li><a href="/praktiki/" className="hover:text-sand">Отдельные практики</a></li>
               <li><a href="/podarochnyy-sertifikat/" className="hover:text-sand">Подарочный сертификат</a></li>
+              <li><a href="/ceny/" className="hover:text-sand">Цены</a></li>
             </ul>
 
             <h4 className="text-sand mb-3 text-sm tracking-wide uppercase">Истова</h4>
